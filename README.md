@@ -2,7 +2,9 @@
 
 CMS d'agence : pages construites en **blocs drag & drop**, **SEO natif** (meta, Open Graph, JSON-LD, sitemap, redirections 301 automatiques), **bibliothèque médias** (WebP + miniatures auto) et admin sur mesure.
 
-Site : **amuï studio** (portfolio one-page minimaliste), généré depuis le starter kit agence. MySQL sur le port **3307** (cohabite avec starter-kit).
+Site : **amuï studio** (portfolio one-page, FR + EN), en ligne sur https://amuï.com. MySQL sur le port **3307** (cohabite avec starter-kit).
+
+Le contenu (pages, réglages, projets) vit dans les fixtures : pour le changer en production, modifier `src/DataFixtures/AppFixtures.php` **et** incrémenter `CONTENT_VERSION` — le déploiement resynchronise alors la base sans toucher aux comptes, messages reçus, médias ni redirections.
 
 ## Prérequis
 
@@ -42,7 +44,7 @@ src/
 ├── Block/            # Système de blocs
 │   ├── BlockTypeInterface.php   # 1 bloc = clé + template + formulaire + défauts
 │   ├── BlockRegistry.php        # auto-découverte (tag app.block_type)
-│   └── Type/                    # hero_split, project_grid, split_intro, contact_simple, rich_text
+│   └── Type/                    # hero_trema, project_grid, offer_list, split_intro, contact_simple, rich_text, hero_split
 ├── Controller/
 │   ├── PageController.php       # rendu front par slug (+ preview brouillons pour admins)
 │   ├── SeoController.php        # sitemap.xml, robots.txt

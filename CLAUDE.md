@@ -13,17 +13,17 @@ Je suis une **agence web**. Ce dépôt est le **site amuï studio**, généré d
 - Front : Twig + **Tailwind v4** compilé (symfonycasts/tailwind-bundle, config dans `assets/styles/app.css` via `@theme`) — **jamais de Tailwind CDN**
 - JS : AssetMapper + importmap, **vanilla JS** (pas de framework front). Drag & drop admin : SortableJS
 - Icônes front : Lucide (CDN unpkg, tolérée pour les icônes uniquement)
-- Admin : templates dans `templates/admin/`, palette stone/emerald, formulaires stylés par `templates/admin/_form_theme.html.twig`
+- Admin : templates dans `templates/admin/`, **même identité que le site** (ink/paper/accent, angles droits, à plat, titres Lexend, étiquettes JetBrains Mono), formulaires stylés par `templates/admin/_form_theme.html.twig`. Fond d'interface opaque `--color-canvas` : les fonds translucides laissaient passer le thème sombre du navigateur
 
 ## Architecture à respecter
 
 - **1 type de bloc = 3 choses** : classe dans `src/Block/Type/` (clé, label, formulaire, défauts) + template `templates/blocks/{clé}.html.twig` + rien d'autre (auto-enregistré via le tag `app.block_type`)
 - Contenu des blocs : tableau JSON dans `Block::data`. Champs multi-lignes "gauche | droite" parsés par le filtre Twig `split_pairs` (menus, témoignages, liens, bullets)
-- Collections (cartes, catégories) : `CollectionType` + prototype, géré par `assets/admin.js`
+- Collections (cartes, catégories, projets, formules) : `CollectionType` + prototype, géré par `assets/admin.js`, **réordonnables au glisser-déposer** (poignée ⠿) — `renumberCollection()` renumérote les champs après déplacement, sinon Symfony ignore l'ordre affiché
 - SEO : champs sur `Page` (metaTitle, metaDescription, ogImage, canonical, noindex, structuredData JSON-LD). Sitemap + robots dans `SeoController`. **Un changement de slug crée automatiquement une redirection 301** (`SlugHistoryListener`)
 - Réglages globaux : entité `Setting` clé/valeur via `SettingsProvider`, accessibles en Twig par `setting('clé')`
 - Navigation : entité `NavigationItem` (header/footer, position, isButton), rendue dans `templates/front/base.html.twig`
-- Tous les POST admin passent un token CSRF `csrf_token('admin')` ; formulaire de contact : token `contact` + honeypot `website` + destinataire lu depuis le bloc en base (jamais depuis le POST)
+- Tous les POST admin passent un token CSRF `csrf_token('admin')` ; formulaire de contact : token `contact` + honeypot `website` + destinataire lu depuis le bloc en base (jamais depuis le POST) + horodatage signé `ts` (fonction Twig `contact_stamp()`, délai minimum `app.contact_min_seconds`) + limite par IP (`app.contact_rate_limit`, non bloquante si le compteur tombe en panne) + rejet des messages à trois liens ou plus
 - Chaque envoi du formulaire de contact part par email **et** est enregistré en base (`ContactMessage`), consultable dans Admin → Messages (badge non-lus dans la sidebar, marquer lu, répondre, supprimer)
 - Cookies (RGPD) : barre de consentement affichée seulement si `setting('analytics_id')` est renseigné ; Analytics chargé par `assets/app.js` **uniquement après acceptation** (jamais injecté côté serveur), choix conservé 6 mois (cookie `cookie_consent`), retrait via « Gérer les cookies » dans le footer. Textes personnalisables dans Réglages (`cookie_banner_text`, `privacy_url`)
 - **Champs image dans les formulaires admin : toujours `MediaPickerType`** (`src/Form/MediaPickerType.php`) — bouton « Parcourir » ouvrant la bibliothèque en modale (`#mediaPicker` dans `admin/base.html.twig`, endpoint JSON `admin_media_picker`, JS dans `admin.js`)
@@ -61,14 +61,64 @@ make install       # installation complète (deps, assets, db, fixtures, serveur
 make db.reset      # base neuve + fixtures (admin@agence.fr / admin)
 make asset.watch   # Tailwind en continu
 make test          # PHPUnit ; make behat ; make test.all ; make lint
+make prod.content  # (serveur) resynchronise pages et réglages depuis les fixtures
 ```
 
 Après toute modification de code : lancer `make test.all` et `make lint` avant de considérer le travail terminé.
 
+Les tests tournent avec le PHP du système (`TEST_PHP`), **pas** avec `symfony php` : la CLI injecte le
+`DATABASE_URL` du conteneur Docker, qui écrase le SQLite de `.env.test` et écrasait la base de développement.
+
+## Déploiement et contenu
+
+- Push sur `main` → CI (lint + PHPUnit + Behat) puis `Deploy` par SSH (`.github/workflows/main.yml`,
+  `make prod.deploy`). Le serveur OVH héberge plusieurs sites derrière le proxy partagé `amui-proxy`.
+- **Le contenu se synchronise au déploiement**, mais seulement quand le fichier `CONTENT_VERSION` change.
+  `make prod.content` met de côté ce qui n'appartient pas aux fixtures — comptes, messages reçus, médias,
+  redirections 301 — recharge pages et réglages, puis restaure ces tables. Sauvegarde complète avant,
+  arrêt si un export est vide. **Donc : toute modification de contenu passe par les fixtures + un bump de
+  `CONTENT_VERSION`**, jamais par un `doctrine:fixtures:load` direct en production (il viderait tout).
+- Deux workflows manuels dans l'onglet Actions : « Contenu — recharger les fixtures » et
+  « Compte admin — changer le mot de passe » (mot de passe lu dans le secret `ADMIN_PASSWORD`, jamais en paramètre).
+
 ## Site actuel
 
-Homepage = intégration de la maquette **amuï studio** (portfolio one-page minimaliste, palette ink/paper/accent, fonts Lexend + Inter) : `hero_split`, `project_grid` (4 projets), `split_intro` (L'Agence), `contact_simple`. Deuxième page : mentions légales (rich_text, noindex). Ces blocs et ce thème sont **propres à amuï** (dans `src/Block/Type/`, `templates/blocks/`, `assets/styles/app.css`, `src/DataFixtures/AppFixtures.php`).
+En ligne sur **https://amuï.com** (`xn--amu-1ma.com`). amui.fr sert encore l'ancien site WordPress
+(présenté dans le portfolio sous « amuï event »).
+
+**Signature de la marque : le tréma.** Chaque « ï » est dessiné par la macro `front/_trema.html.twig`
+(un « ı » surmonté de deux points en accent, calés sur les métriques réelles de Lexend 900) ; le texte
+lu par les lecteurs d'écran reste intact. On le retrouve dans le header, le hero, le footer en filigrane,
+l'admin, l'icône du site (le « ä ») et le bandeau de partage.
+
+Homepage (FR + EN) : `hero_trema` (logotype géant), `project_grid` (**20 projets**), `offer_list`
+(les formules), `split_intro` (L'Agence), `contact_simple` (email géant, formulaire numéroté).
+Sections numérotées 01 Projets · 02 Formules · 03 L'Agence · 04 Contact, en-tête commun
+`front/_section_head.html.twig`.
+
+Autres pages : mentions légales (noindex), **page 404 éditable** (slug `erreur-404`, bloc `hero_trema`
+avec « 404 » en logotype), actualités, maintenance.
+
+Icône et image de partage dans `public/images/` (favicon 32/180/512 + `og-amui.png`), servies par défaut
+si les réglages ne les renseignent pas. Captures des projets dans `public/images/projets/` (WebP) :
+les sites pas encore publiés sont capturés en local et leur carte reste non cliquable (`url` vide).
+
+Ces blocs et ce thème sont **propres à amuï** (dans `src/Block/Type/`, `templates/blocks/`,
+`assets/styles/app.css`, `src/DataFixtures/AppFixtures.php`).
 
 Le reste (entités, contrôleurs, admin, services, config, déploiement) provient du **framework du kit** et ne doit pas être personnalisé sans raison — pour repartir d'une base propre, resynchroniser depuis `starter-kit`.
 
-> Mise à niveau effectuée depuis une version ancienne du kit. Les gabarits communs ajoutés (actualités, maintenance) sont reskinés via les tokens `--color-sand/forest/sage/…` ajoutés dans `app.css` (mappés sur la palette amuï). `app.locales` vaut `['fr','en']` mais amuï n'a pas de contenu `en` : réduire à `['fr']` dans `config/services.yaml` si le multilingue n'est pas voulu.
+> Les gabarits communs du kit (actualités, maintenance) sont reskinés via les tokens
+> `--color-sand/forest/sage/…` de `app.css`, mappés sur la palette amuï.
+> `app.locales` vaut `['fr','en']` et **les deux langues sont remplies** : toute modification de contenu
+> doit être faite dans les deux versions des fixtures.
+
+## Ce qui reste à faire
+
+- `MAILER_DSN` sur le serveur : tant qu'il n'est pas configuré, les messages du formulaire n'arrivent
+  pas par email (ils restent consultables dans Admin → Messages).
+- Mentions légales incomplètes : statut juridique, SIRET, adresse, directeur de la publication
+  (les emplacements sont signalés en commentaire dans `AppFixtures::loadLegalPage()`).
+- Réglages à renseigner : téléphone (vide, donc masqué partout), lien LinkedIn (pointe vers l'accueil
+  du réseau), compte Instagram à ajouter quand il existera.
+- Projets sans lien faute de mise en ligne : JEANMICH, BDL, BH Électricité, Prout Box.
