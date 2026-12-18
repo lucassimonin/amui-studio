@@ -40,3 +40,7 @@
 /assets/vendor/
 ###< symfony/asset-mapper ###
 /.content-version-deployed
+
+# Instagram : profils Chrome et fichiers de travail des scripts
+/marketing/instagram/.chrome/
+/marketing/instagram/.affiche.*
