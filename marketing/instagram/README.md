@@ -36,9 +36,10 @@ Pourquoi celle-là : la première ligne dit le métier, la deuxième donne les q
 d'entrée (chacune correspond à un post du bloc), la troisième est ce qui te distingue —
 tu livres un site en ligne, pas une maquette à faire développer ailleurs.
 
-## 3. Le bloc de base : six posts (`bloc/`)
+## 3. Le bloc de base : six posts (`posts/`)
 
-Aperçu de ce que donnera le haut du profil : `bloc/apercu-bloc.jpg`.
+Aperçu de ce que donnera le haut du profil : `posts/apercu-profil.jpg`.
+Les légendes sont aussi dans `posts/legendes.md`, à côté des images.
 
 Deux rangées de trois. **En haut les sites, en bas les applications.** Les six cases ont
 la même architecture — étiquette rouge, phrase, puis la capture du projet à fond perdu —
@@ -61,7 +62,8 @@ numérotation : l'ordre n'a plus de sens dès que le profil se remplit.
 | 5 | Application web | Oplaa — planning d'équipe |
 | 6 | Outil métier | RestoStock — gestion de stock |
 
-**Ordre de publication : `publier-1.png`, puis `publier-2.png`… jusqu'à `publier-6.png`.**
+**Ordre de publication : le numéro en tête du nom de fichier**, de `1-restostock.png`
+à `6-lucat1.png`.
 Instagram place le dernier post publié en haut à gauche : on commence donc par la case en
 bas à droite. Publier les six à la suite, sans rien intercaler.
 
@@ -70,7 +72,7 @@ bas à droite. Publier les six à la suite, sans rien intercaler.
 
 ## 4. Les légendes, dans l'ordre de publication
 
-### `publier-1.png` — RestoStock
+### `1-restostock.png` — RestoStock
 ```
 Tes stocks tenus sans tableur.
 Entrées, sorties, alertes de seuil : RestoStock dit à un restaurant ce que chaque plat lui
@@ -79,7 +81,7 @@ restostock.fr
 #outilmetier #restauration #applicationweb #gestiondestock #montpellier
 ```
 
-### `publier-2.png` — Oplaa
+### `2-oplaa.png` — Oplaa
 ```
 Un outil que ton équipe ouvre tous les jours.
 Les responsables créent le planning, chaque employé consulte le sien. Comptes, droits,
@@ -88,7 +90,7 @@ oplaa.pro
 #applicationweb #planning #restauration #hotellerie #outilmetier
 ```
 
-### `publier-3.png` — Prout Box
+### `3-prout-box.png` — Prout Box
 ```
 Ton app sur l'App Store, du code à la fiche.
 Prout Box est sortie en 2026 : développement, captures, fiche App Store, mises à jour.
@@ -97,7 +99,7 @@ proutbox.com
 #applicationios #appstore #developpementmobile #indiedev #montpellier
 ```
 
-### `publier-4.png` — Bivouak Café
+### `4-bivouak-cafe.png` — Bivouak Café
 ```
 La carte à jour, sans refaire le site.
 Au Bivouak, la carte change avec la saison : elle se modifie depuis un téléphone, en deux
@@ -106,7 +108,7 @@ bivouakcafe.fr
 #siteinternet #restaurant #montpellier #marchedulez #webdesign
 ```
 
-### `publier-5.png` — Chez Marcel
+### `5-chez-marcel.png` — Chez Marcel
 ```
 Un site qui donne envie de pousser la porte.
 Photos, horaires, carte, itinéraire : Chez Marcel se trouve sur Google et se lit au
@@ -115,7 +117,7 @@ chezmarcel-palavas.fr
 #siteinternet #restaurant #palavas #commercelocal #webdesign
 ```
 
-### `publier-6.png` — LUCAT1
+### `6-lucat1.png` — LUCAT1
 ```
 Ton dossier de presse, en ligne.
 Bio, photos, dates, contact booking : une page à envoyer aux programmateurs, un PDF à
@@ -131,7 +133,7 @@ Créer une story par thème, puis « Ajouter à la une » avec sa couverture :
 | Couverture | Contenu |
 |---|---|
 | `profil/couverture-projets.png` | une story par site livré : la capture, le nom, le lien |
-| `profil/couverture-formules.png` | press kit, vitrine, application : les cartes de `prestations/` |
+| `profil/couverture-formules.png` | press kit, vitrine, application : reprendre les six posts |
 | `profil/couverture-coulisses.png` | avant/après, extraits de code, écran de travail |
 | `profil/couverture-contact.png` | comment démarrer un projet, délais, lien vers le site |
 
@@ -139,25 +141,10 @@ Créer une story par thème, puis « Ajouter à la une » avec sa couverture :
 
 - **Les six posts d'abord**, à la suite, avant toute communication : un profil plein
   inspire confiance, trois posts font fuir.
-- Ensuite **deux publications par semaine** : une carte de prestation (`prestations/`),
-  puis un projet livré.
+- Ensuite **une à deux publications par semaine** : un projet livré, une coulisse,
+  une nouveauté mise en ligne.
 - Chaque nouveau site mis en ligne = un post + une story dans « Projets ».
 - Répondre aux commentaires dans la journée, du même ton que le site : direct, sans jargon.
-
-Les cartes de `prestations/` sont des carrousels de deux images — la promesse, puis le
-projet qui la prouve — prêts pour ce rythme :
-
-| Carrousel | Image 1 | Image 2 (la preuve) |
-|---|---|---|
-| Press kit | `01-press-kit.png` | `01b-press-kit.png` — JATS |
-| One page | `02-one-page.png` | `02b-one-page.png` — Noma |
-| Site complet | `03-site-complet.png` | `03b-site-complet.png` — Chez Marcel |
-| Application web | `04-application-web.png` | `04b-application-web.png` — Oplaa |
-| Application mobile | `05-application-mobile.png` | `05b-application-mobile.png` — Prout Box |
-| Référencement | `07-referencement.png` | `07b-referencement.png` — RestoStock |
-
-Sans preuve pour l'instant : `06-boutique.png` (aucun site marchand livré) et
-`08-maintenance.png`. À publier seules, ou à écarter.
 
 ## 7. Quand un projet s'ajoute
 
@@ -168,7 +155,10 @@ Sans preuve pour l'instant : `06-boutique.png` (aucun site marchand livré) et
 
 ## Archives
 
-- `grille/` — l'affiche-grille de neuf posts (le logotype traverse la rangée du milieu).
-  Plus spectaculaire, mais neuf posts à publier d'un coup et trois cases sans projet réel.
-  Le bloc de six l'a remplacée ; `generer.py` la régénère si tu veux y revenir.
-- `archive-v1/` — la toute première série, écartée : trop chargée, trop technique.
+- `grille/` — l'affiche-grille de neuf posts, première version du profil : plus
+  spectaculaire, mais neuf posts d'un coup et trois cases sans projet réel. `generer.py`
+  la régénère si tu veux y revenir.
+- `propositions.py` — les trois pistes comparées avant de choisir la traversée.
+
+Les anciens rendus `prestations/` et `archive-v1/` ont été supprimés le 19 décembre 2026 :
+aucun script ne les régénérait et ils montraient encore l'ancienne capture de Prout Box.

@@ -16,7 +16,7 @@ import pathlib, subprocess, sys, tempfile, time
 
 RACINE = pathlib.Path(__file__).resolve().parents[2]
 ICI = pathlib.Path(__file__).resolve().parent
-SORTIE = ICI / 'bloc'
+SORTIE = ICI / 'posts'
 PROJETS = RACINE / 'public/images/projets'
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 
@@ -31,32 +31,62 @@ CASES = [
          phrase='Ton dossier<br>de presse,<br>en ligne<span class="pt">.</span>',
          sous='Bio, photos, dates, booking. Une page à envoyer, un PDF à joindre.',
          projet='LUCAT1', detail='Press kit + site d’artiste', url='lucat1.netlify.app',
-         image='lucat1.webp'),
+         image='lucat1.webp', fichier='lucat1',
+         legende="""Ton dossier de presse, en ligne.
+Bio, photos, dates, contact booking : une page à envoyer aux programmateurs, un PDF à
+joindre au mail. À jour en deux clics, lisible sur un téléphone.
+lucat1.netlify.app
+#presskit #dj #booking #musique #siteartiste"""),
     dict(label='Site vitrine',
          phrase='Un site qui<br>donne envie<br>de pousser<br>la porte<span class="pt">.</span>',
          sous='Photos, horaires, carte, itinéraire. Trouvé sur Google, lisible au téléphone.',
          projet='Chez Marcel', detail='Restaurant · Palavas', url='chezmarcel-palavas.fr',
-         image='chez-marcel.webp'),
+         image='chez-marcel.webp', fichier='chez-marcel',
+         legende="""Un site qui donne envie de pousser la porte.
+Photos, horaires, carte, itinéraire : Chez Marcel se trouve sur Google et se lit au
+téléphone, en français comme en anglais. L'équipe modifie tout elle-même.
+chezmarcel-palavas.fr
+#siteinternet #restaurant #palavas #commercelocal #webdesign"""),
     dict(label='Carte & horaires',
          phrase='La carte<br>à jour,<br>sans refaire<br>le site<span class="pt">.</span>',
          sous='Tu changes la carte depuis ton téléphone, le site suit.',
          projet='Bivouak Café', detail='Café · Marché du Lez', url='bivouakcafe.fr',
-         image='bivouak.webp'),
+         image='bivouak.webp', fichier='bivouak-cafe',
+         legende="""La carte à jour, sans refaire le site.
+Au Bivouak, la carte change avec la saison : elle se modifie depuis un téléphone, en deux
+minutes, et le site suit. Pas de devis à chaque plat qui bouge.
+bivouakcafe.fr
+#siteinternet #restaurant #montpellier #marchedulez #webdesign"""),
     dict(label='Application iOS',
          phrase='Ton app sur<br>l’App Store,<br>du code<br>à la fiche<span class="pt">.</span>',
          sous='Développement, captures, fiche, mises à jour. Tu valides, je publie.',
          projet='Prout Box', detail='Party game · sortie en 2026', url='proutbox.com',
-         image='proutbox.webp'),
+         image='proutbox.webp', fichier='prout-box',
+         legende="""Ton app sur l'App Store, du code à la fiche.
+Prout Box est sortie en 2026 : développement, captures, fiche App Store, mises à jour.
+Tu valides, je publie. Et je reste là pour les versions suivantes.
+proutbox.com
+#applicationios #appstore #developpementmobile #indiedev #montpellier"""),
     dict(label='Application web',
          phrase='Un outil que<br>ton équipe<br>ouvre tous<br>les jours<span class="pt">.</span>',
          sous='Comptes, droits, données partagées en direct. Rien à installer.',
          projet='Oplaa', detail='Planning d’équipe', url='oplaa.pro',
-         image='oplaa.webp'),
+         image='oplaa.webp', fichier='oplaa',
+         legende="""Un outil que ton équipe ouvre tous les jours.
+Les responsables créent le planning, chaque employé consulte le sien. Comptes, droits,
+données partagées en direct — rien à installer, ça s'ouvre dans le navigateur.
+oplaa.pro
+#applicationweb #planning #restauration #hotellerie #outilmetier"""),
     dict(label='Outil métier',
          phrase='Tes stocks<br>tenus<br>sans tableur<span class="pt">.</span>',
          sous='Entrées, sorties, alertes de seuil. Construit avec ceux qui s’en servent.',
          projet='RestoStock', detail='Gestion de stock · restauration', url='restostock.fr',
-         image='restostock.webp'),
+         image='restostock.webp', fichier='restostock',
+         legende="""Tes stocks tenus sans tableur.
+Entrées, sorties, alertes de seuil : RestoStock dit à un restaurant ce que chaque plat lui
+coûte, et ce qu'il lui reste. Construit avec ceux qui s'en servent tous les jours.
+restostock.fr
+#outilmetier #restauration #applicationweb #gestiondestock #montpellier"""),
 ]
 
 STYLE = """
@@ -153,17 +183,44 @@ def decouper(source: pathlib.Path) -> None:
     la case en bas à droite en premier, et celle du haut à gauche en dernier.
     """
     SORTIE.mkdir(parents=True, exist_ok=True)
-    php = [
-        f'$src = imagecreatefrompng("{source}");',
-        'for ($i = 0; $i < 6; $i++) {',
-        '  $case = 5 - $i;',
-        f'  $x = ($case % 3) * {COL}; $y = intdiv($case, 3) * {LIG};',
-        f'  $out = imagecreatetruecolor({COL}, {LIG});',
-        f'  imagecopy($out, $src, 0, 0, $x, $y, {COL}, {LIG});',
-        f'  imagepng($out, "{SORTIE}/publier-" . ($i + 1) . ".png", 9);',
-        '}',
-    ]
+    for ancien in SORTIE.glob('*.png'):
+        ancien.unlink()
+    php = [f'$src = imagecreatefrompng("{source}");']
+    for rang, case in enumerate(reversed(CASES), start=1):
+        position = len(CASES) - rang
+        x, y = (position % 3) * COL, (position // 3) * LIG
+        nom = f'{rang}-{case["fichier"]}.png'
+        php += [
+            f'$out = imagecreatetruecolor({COL}, {LIG});',
+            f'imagecopy($out, $src, 0, 0, {x}, {y}, {COL}, {LIG});',
+            f'imagepng($out, "{SORTIE}/{nom}", 9);',
+        ]
     subprocess.run(['php', '-r', ' '.join(php)], check=True)
+
+
+def legendes() -> None:
+    """Écrit les légendes à côté des images : le dossier se suffit à lui-même."""
+    lignes = [
+        '# Les six posts, dans l’ordre de publication',
+        '',
+        'Publier dans l’ordre des numéros, les six à la suite, sans rien intercaler :',
+        'Instagram remonte le dernier post en haut à gauche, et le logotype ne se',
+        'raccorderait plus. Garder le format d’origine (3:4) à l’écran de recadrage.',
+        '',
+        '## La bio du profil',
+        '',
+        '```',
+        'Sites web & applications sur mesure.',
+        'Press kit · vitrine · app iOS · outil métier',
+        'Livrés en ligne, pas en maquette.',
+        '📍 Montpellier ⬇️',
+        '```',
+        '',
+    ]
+    for rang, case in enumerate(reversed(CASES), start=1):
+        lignes += [f'## {rang}. `{rang}-{case["fichier"]}.png` — {case["projet"]}', '',
+                   '```', case['legende'], '```', '']
+    (SORTIE / 'legendes.md').write_text('\n'.join(lignes))
 
 
 if __name__ == '__main__':
@@ -173,9 +230,10 @@ if __name__ == '__main__':
     rendu = travail / 'bloc.png'
     capture(page, rendu)
     decouper(rendu)
+    legendes()
     # Aperçu : ce que donnera le haut du profil
     subprocess.run(['php', '-r',
         f'$s=imagecreatefrompng("{rendu}");$o=imagecreatetruecolor(810,720);'
         f'imagecopyresampled($o,$s,0,0,0,0,810,720,{LARGEUR},{HAUTEUR});'
-        f'imagejpeg($o,"{SORTIE}/apercu-bloc.jpg",90);'], check=True)
-    print('Bloc généré dans', SORTIE)
+        f'imagejpeg($o,"{SORTIE}/apercu-profil.jpg",90);'], check=True)
+    print('Posts générés dans', SORTIE)
