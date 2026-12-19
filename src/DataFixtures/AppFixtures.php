@@ -51,7 +51,7 @@ class AppFixtures extends Fixture
             'mailer_from' => 'no-reply@amui.fr',
             'phone' => '',
             'footer_text' => 'amuï studio. Minimalisme radical.',
-            'linkedin' => 'https://www.linkedin.com/',
+            'linkedin' => 'https://www.linkedin.com/company/amu%C3%AF/',
         ];
 
         foreach ($settings as $key => $value) {
