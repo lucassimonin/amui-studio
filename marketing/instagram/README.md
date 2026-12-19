@@ -4,7 +4,8 @@ Tout est prêt à copier-coller. Les images sont dans ce dossier, et se régén�
 
 ```bash
 python3 marketing/instagram/bloc.py      # le bloc de base du profil (6 posts)
-python3 marketing/instagram/profil.py    # photo de profil + couvertures de stories
+python3 marketing/instagram/avatar.py    # photos de profil (3 fonds) + planche de choix
+python3 marketing/instagram/profil.py    # couvertures des stories à la une
 python3 marketing/instagram/generer.py   # variante : l'affiche-grille de 9 posts
 ```
 
@@ -18,7 +19,10 @@ on modifie le script, pas l'image.
 - **Nom affiché** (il compte dans la recherche Instagram) : `amuï studio · sites & applications`
 - **Catégorie** (compte professionnel, gratuit) : « Agence de design web »
 - **E-mail du compte** : hello@amui.fr, double authentification activée
-- **Photo de profil** : `profil/photo-profil.png` (le « ä » : lisible même en tout petit)
+- **Photo de profil** : `profil/avatar-noir.png`, `avatar-rouge.png` ou `avatar-papier.png`.
+  Instagram recadre en rond et affiche souvent 32 px : `profil/avatar-choix.png` montre
+  les trois à cette taille pour trancher. Le rouge est le plus repérable dans un fil,
+  le noir le plus proche du site.
 - **Lien** : `https://amuï.com` — si Instagram refuse le tréma, coller `https://xn--amu-1ma.com`,
   c'est la même adresse encodée
 - **Bouton de contact** : activer « E-mail ». Pas de numéro tant que le site n'en affiche pas.
