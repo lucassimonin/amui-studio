@@ -19,10 +19,12 @@ on modifie le script, pas l'image.
 - **Nom affiché** (il compte dans la recherche Instagram) : `amuï studio · sites & applications`
 - **Catégorie** (compte professionnel, gratuit) : « Agence de design web »
 - **E-mail du compte** : hello@amui.fr, double authentification activée
-- **Photo de profil** : `profil/avatar-noir.png`, `avatar-rouge.png` ou `avatar-papier.png`.
-  Instagram recadre en rond et affiche souvent 32 px : `profil/avatar-choix.png` montre
-  les trois à cette taille pour trancher. Le rouge est le plus repérable dans un fil,
-  le noir le plus proche du site.
+- **Photo de profil** : **`profil/avatar-rouge.png`** — le carré rouge, retenu le
+  19 décembre 2026. C'est le plus repérable dans un fil ; `profil/avatar-noir.png` et
+  `avatar-papier.png` restent disponibles, et `profil/avatar-choix.png` montre les trois
+  en rond à 32 px, la taille où Instagram les affiche le plus souvent.
+  **Le même rouge sert de logo à la Page LinkedIn** (`marketing/linkedin/page/logo-rouge.png`,
+  recadré pour un carré arrondi) : on reconnaît le compte d'un réseau à l'autre.
 - **Lien** : `https://amuï.com` — si Instagram refuse le tréma, coller `https://xn--amu-1ma.com`,
   c'est la même adresse encodée
 - **Bouton de contact** : activer « E-mail ». Pas de numéro tant que le site n'en affiche pas.
