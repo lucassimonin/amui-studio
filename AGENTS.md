@@ -93,7 +93,7 @@ amuï.com comme adresse du studio est donc périmée — y compris dans les kits
 lu par les lecteurs d'écran reste intact. On le retrouve dans le header, le hero, le footer en filigrane,
 l'admin, l'icône du site (le « ä ») et le bandeau de partage.
 
-Homepage (FR + EN) : `hero_trema` (logotype géant), `project_grid` (**20 projets**), `offer_list`
+Homepage (FR + EN) : `hero_trema` (logotype géant), `project_grid` (**19 projets**, 15 avec un lien), `offer_list`
 (les formules), `split_intro` (L'Agence), `contact_simple` (email géant, formulaire numéroté).
 Sections numérotées 01 Projets · 02 Formules · 03 L'Agence · 04 Contact, en-tête commun
 `front/_section_head.html.twig`.
