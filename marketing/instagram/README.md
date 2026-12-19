@@ -3,8 +3,9 @@
 Tout est prêt à copier-coller. Les images sont dans ce dossier, et se régénèrent :
 
 ```bash
-python3 marketing/instagram/generer.py   # la grille de lancement (9 vignettes)
+python3 marketing/instagram/bloc.py      # le bloc de base du profil (6 posts)
 python3 marketing/instagram/profil.py    # photo de profil + couvertures de stories
+python3 marketing/instagram/generer.py   # variante : l'affiche-grille de 9 posts
 ```
 
 Les scripts composent des pages HTML aux couleurs du site (Lexend, JetBrains Mono,
@@ -22,15 +23,108 @@ on modifie le script, pas l'image.
   c'est la même adresse encodée
 - **Bouton de contact** : activer « E-mail ». Pas de numéro tant que le site n'en affiche pas.
 
-## 2. La bio (138 caractères sur 150)
+## 2. La bio (133 caractères sur 150)
 
 ```
 Sites web & applications sur mesure.
-Press kit, vitrine, outil métier — livrés en ligne, pas en maquette.
+Press kit · vitrine · app iOS · outil métier
+Livrés en ligne, pas en maquette.
 📍 Montpellier ⬇️
 ```
 
-## 3. Stories à la une (couvertures)
+Pourquoi celle-là : la première ligne dit le métier, la deuxième donne les quatre portes
+d'entrée (chacune correspond à un post du bloc), la troisième est ce qui te distingue —
+tu livres un site en ligne, pas une maquette à faire développer ailleurs.
+
+## 3. Le bloc de base : six posts (`bloc/`)
+
+Aperçu de ce que donnera le haut du profil : `bloc/apercu-bloc.jpg`.
+
+Deux rangées de trois. **En haut les sites, en bas les applications.** Les six cases ont
+la même architecture — étiquette rouge, phrase, puis la capture du projet à fond perdu —
+et **le logotype amuï les traverse en grand**, dessiné en contour : posées côte à côte
+elles forment une seule affiche. Prise seule, chaque case garde un fragment de lettre qui
+se lit comme un trait graphique, et dit sa prestation sans rien devoir aux autres.
+
+C'est pour cette traversée que l'ordre de publication compte : une case publiée hors
+séquence casserait le raccord.
+
+Chaque promesse est adossée à un projet réellement livré, capture à l'appui. Pas de
+numérotation : l'ordre n'a plus de sens dès que le profil se remplit.
+
+| Case | Prestation | La preuve |
+|---|---|---|
+| 1 | Press kit | LUCAT1 — press kit + site d'artiste |
+| 2 | Site vitrine | Chez Marcel — restaurant, Palavas |
+| 3 | Carte & horaires | Bivouak Café — Marché du Lez |
+| 4 | Application iOS | Prout Box — sortie sur l'App Store |
+| 5 | Application web | Oplaa — planning d'équipe |
+| 6 | Outil métier | RestoStock — gestion de stock |
+
+**Ordre de publication : `publier-1.png`, puis `publier-2.png`… jusqu'à `publier-6.png`.**
+Instagram place le dernier post publié en haut à gauche : on commence donc par la case en
+bas à droite. Publier les six à la suite, sans rien intercaler.
+
+À vérifier au premier envoi : dans l'écran de recadrage, garder le format d'origine
+(bouton de format en bas à gauche, 3:4). En 4:5, Instagram rognerait le bas des captures.
+
+## 4. Les légendes, dans l'ordre de publication
+
+### `publier-1.png` — RestoStock
+```
+Tes stocks tenus sans tableur.
+Entrées, sorties, alertes de seuil : RestoStock dit à un restaurant ce que chaque plat lui
+coûte, et ce qu'il lui reste. Construit avec ceux qui s'en servent tous les jours.
+restostock.fr
+#outilmetier #restauration #applicationweb #gestiondestock #montpellier
+```
+
+### `publier-2.png` — Oplaa
+```
+Un outil que ton équipe ouvre tous les jours.
+Les responsables créent le planning, chaque employé consulte le sien. Comptes, droits,
+données partagées en direct — rien à installer, ça s'ouvre dans le navigateur.
+oplaa.pro
+#applicationweb #planning #restauration #hotellerie #outilmetier
+```
+
+### `publier-3.png` — Prout Box
+```
+Ton app sur l'App Store, du code à la fiche.
+Prout Box est sortie en 2026 : développement, captures, fiche App Store, mises à jour.
+Tu valides, je publie. Et je reste là pour les versions suivantes.
+proutbox.com
+#applicationios #appstore #developpementmobile #indiedev #montpellier
+```
+
+### `publier-4.png` — Bivouak Café
+```
+La carte à jour, sans refaire le site.
+Au Bivouak, la carte change avec la saison : elle se modifie depuis un téléphone, en deux
+minutes, et le site suit. Pas de devis à chaque plat qui bouge.
+bivouakcafe.fr
+#siteinternet #restaurant #montpellier #marchedulez #webdesign
+```
+
+### `publier-5.png` — Chez Marcel
+```
+Un site qui donne envie de pousser la porte.
+Photos, horaires, carte, itinéraire : Chez Marcel se trouve sur Google et se lit au
+téléphone, en français comme en anglais. L'équipe modifie tout elle-même.
+chezmarcel-palavas.fr
+#siteinternet #restaurant #palavas #commercelocal #webdesign
+```
+
+### `publier-6.png` — LUCAT1
+```
+Ton dossier de presse, en ligne.
+Bio, photos, dates, contact booking : une page à envoyer aux programmateurs, un PDF à
+joindre au mail. À jour en deux clics, lisible sur un téléphone.
+lucat1.netlify.app
+#presskit #dj #booking #musique #siteartiste
+```
+
+## 5. Stories à la une (couvertures)
 
 Créer une story par thème, puis « Ajouter à la une » avec sa couverture :
 
@@ -41,94 +135,17 @@ Créer une story par thème, puis « Ajouter à la une » avec sa couverture :
 | `profil/couverture-coulisses.png` | avant/après, extraits de code, écran de travail |
 | `profil/couverture-contact.png` | comment démarrer un projet, délais, lien vers le site |
 
-## 4. La grille de lancement : 9 posts qui forment une seule image
+## 6. La suite, une fois le bloc publié
 
-Images dans `grille/`, au format 3:4 (1080 × 1440), celui des vignettes de profil.
-Aperçu de ce que ça donnera : `grille/apercu-grille.jpg`.
+- **Les six posts d'abord**, à la suite, avant toute communication : un profil plein
+  inspire confiance, trois posts font fuir.
+- Ensuite **deux publications par semaine** : une carte de prestation (`prestations/`),
+  puis un projet livré.
+- Chaque nouveau site mis en ligne = un post + une story dans « Projets ».
+- Répondre aux commentaires dans la journée, du même ton que le site : direct, sans jargon.
 
-Le principe : le logotype **amuï** traverse la rangée du milieu et déborde sur les trois
-posts voisins ; la rangée du haut porte trois affirmations, celle du bas trois projets
-réels. Chaque post dit une chose tout seul, et les neuf ensemble forment l'affiche.
-
-**Ordre de publication : `publier-1.png`, puis `publier-2.png`… jusqu'à `publier-9.png`.**
-Instagram place le dernier post publié en haut à gauche : on commence donc par la case en
-bas à droite. Publier les neuf à la suite, sans rien publier d'autre entre deux.
-
-À vérifier au premier envoi : dans l'écran de recadrage, garder le format d'origine
-(bouton de format en bas à gauche, 3:4). Si Instagram coupe en 4:5, le logotype ne se
-raccordera plus d'un post à l'autre.
-
-### `publier-1.png` (case 9 : Oplaa)
-```
-Oplaa — le planning d'équipe, simplifié.
-Les responsables créent les horaires, chaque employé consulte le sien. Rien d'autre.
-Restauration, commerce, hôtellerie : une application web, pas un tableur de plus.
-#applicationweb #planning #restauration #outilmetier #montpellier
-```
-
-### `publier-2.png` (case 8 : Chez Marcel)
-```
-Chez Marcel — restaurant et glacier à Palavas.
-Carte, réservation, deux langues. Et l'équipe modifie tout elle-même, sans nous appeler.
-#siteinternet #restaurant #palavas #webdesign #montpellier
-```
-
-### `publier-3.png` (case 7 : JATS)
-```
-JATS — press kit d'un producteur de musique électronique.
-Sa page de référence : musique, revue de presse, dates, contacts booking.
-Plus une version carte, à envoyer en message aux programmateurs.
-#presskit #dj #booking #musique #siteartiste
-```
-
-### `publier-4.png` (case 6 : « Application »)
-```
-L'outil qui remplace vos tableurs.
-Plannings, stocks, devis, suivi : accessible depuis un navigateur, sur tous les écrans.
-#applicationweb #outilmetier #saas #digitalisation
-```
-
-### `publier-5.png` (case 5 : « Site vitrine »)
-```
-Tout ce qu'un client doit savoir sur vous, sur une page qui charge vite.
-Design sur mesure, mobile soigné autant que l'ordinateur, administration simple.
-#siteinternet #vitrine #artisan #commercelocal #webdesign
-```
-
-### `publier-6.png` (case 4 : « Press kit »)
-```
-Une page pour envoyer votre musique, vos dates et vos contacts aux programmateurs.
-Prête à partager, lisible sur un téléphone, à jour en deux clics.
-#presskit #dj #musique #booking
-```
-
-### `publier-7.png` (case 3 : 20 projets)
-```
-20 projets en ligne.
-Des restaurants, des artistes, des artisans, des applications métier.
-Tout est sur amuï.com — lien en bio.
-#portfolio #webdesign #montpellier #studiodigital
-```
-
-### `publier-8.png` (case 2 : un seul interlocuteur)
-```
-Un seul interlocuteur, du premier mot à la mise en ligne.
-Pas de chef de projet qui transmet, pas de prestataire qui disparaît après la livraison.
-#freelance #studiodigital #montpellier #creationsiteweb
-```
-
-### `publier-9.png` (case 1 : la promesse)
-```
-amuï studio — sites web et applications sur mesure.
-Du press kit d'artiste à l'outil métier : design minimal, chargement rapide, contenu
-que vous modifiez vous-même.
-#webdesign #montpellier #siteinternet #applicationweb #designminimal
-```
-
-## 5. Les cartes de prestations (`prestations/`)
-
-Huit prestations, même gabarit, fonds alternés rouge / noir / blanc. Six sont livrées en
-**carrousel de deux images** : la promesse, puis un projet réel qui la prouve.
+Les cartes de `prestations/` sont des carrousels de deux images — la promesse, puis le
+projet qui la prouve — prêts pour ce rythme :
 
 | Carrousel | Image 1 | Image 2 (la preuve) |
 |---|---|---|
@@ -142,21 +159,16 @@ Huit prestations, même gabarit, fonds alternés rouge / noir / blanc. Six sont 
 Sans preuve pour l'instant : `06-boutique.png` (aucun site marchand livré) et
 `08-maintenance.png`. À publier seules, ou à écarter.
 
-## 6. Le rythme
-
-- **Les neuf posts de la grille d'abord**, à la suite, avant toute communication :
-  une grille pleine inspire confiance, trois posts font fuir.
-- Ensuite **deux publications par semaine** : un carrousel de prestation, puis un projet livré.
-- Chaque nouveau site mis en ligne = un post + une story dans « Projets ».
-- Répondre aux commentaires dans la journée, du même ton que le site : direct, sans jargon.
-
 ## 7. Quand un projet s'ajoute
 
-1. La capture existe déjà dans `public/images/projets/` (elle sert au site).
-2. L'ajouter dans `BAS` (rangée du bas de la grille) ou en faire une image de preuve.
-3. Relancer `python3 marketing/instagram/generer.py`.
+1. La capture existe déjà dans `public/images/projets/` (elle sert au site) — au besoin,
+   la rafraîchir avec `python3 marketing/captures.py`.
+2. Remplacer une case dans `CASES`, en tête de `bloc.py`, ou en faire une carte de preuve.
+3. Relancer `python3 marketing/instagram/bloc.py`.
 
-## Archive
+## Archives
 
-`archive-v1/` contient la toute première série, écartée : trop chargée, trop technique.
-Gardée le temps de valider la nouvelle, à supprimer ensuite.
+- `grille/` — l'affiche-grille de neuf posts (le logotype traverse la rangée du milieu).
+  Plus spectaculaire, mais neuf posts à publier d'un coup et trois cases sans projet réel.
+  Le bloc de six l'a remplacée ; `generer.py` la régénère si tu veux y revenir.
+- `archive-v1/` — la toute première série, écartée : trop chargée, trop technique.

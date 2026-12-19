@@ -223,6 +223,21 @@ class FrontSmokeTest extends DatabaseWebTestCase
         );
     }
 
+    public function testLegalNoticeExistsInBothLanguages(): void
+    {
+        $fr = $this->client->request('GET', '/mentions-legales');
+        $this->assertResponseIsSuccessful();
+        $this->assertStringContainsString('982 466 708', $fr->filter('main')->text());
+
+        $en = $this->client->request('GET', '/en/legal-notice');
+        $this->assertResponseIsSuccessful();
+        $this->assertStringContainsString('982 466 708', $en->filter('main')->text());
+        $this->assertStringContainsString('Publisher', $en->filter('main')->text());
+
+        // Les deux versions se désignent l'une l'autre
+        $this->assertStringEndsWith('/mentions-legales', $en->filter('link[hreflang="fr"]')->attr('href'));
+    }
+
     public function testContactFormLabelsFollowThePageLanguage(): void
     {
         $anglais = $this->client->request('GET', '/en')->filter('form[aria-label]')->text();
