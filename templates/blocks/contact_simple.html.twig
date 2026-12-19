@@ -32,6 +32,15 @@
             {% endif %}
 
             {# ---- Formulaire ---- #}
+            {# Libellés du formulaire : modifiables dans l'admin, donc traduits par langue #}
+            {% set saisis = data.form_labels|default('')|split_pairs %}
+            {% set libelles = [
+                saisis[0]|default({left: 'Nom', right: 'Votre nom'}),
+                saisis[1]|default({left: 'Email', right: 'vous@exemple.com'}),
+                saisis[2]|default({left: 'Sujet', right: ''}),
+                saisis[3]|default({left: 'Message', right: ''})
+            ] %}
+
             <form method="post" action="{{ path('front_contact') }}" class="lg:col-span-3" aria-label="Formulaire de contact">
                 <input type="hidden" name="_token" value="{{ csrf_token('contact') }}">
                 <input type="hidden" name="block" value="{{ block.id }}">
@@ -49,28 +58,28 @@
 
                 <div class="grid grid-cols-1 gap-8 sm:grid-cols-2">
                     <label class="block">
-                        <span class="font-mono text-[11px] uppercase tracking-wider text-ink/50"><span class="text-accent">01</span> Nom</span>
-                        <input required name="name" type="text" placeholder="Votre nom"
+                        <span class="font-mono text-[11px] uppercase tracking-wider text-ink/50"><span class="text-accent">01</span> {{ libelles[0].left }}</span>
+                        <input required name="name" type="text" placeholder="{{ libelles[0].right }}"
                                class="mt-2 w-full border-0 border-b border-ink/30 bg-transparent px-0 py-3 font-body text-base outline-none transition-colors duration-200 placeholder:text-ink/35 focus:border-accent">
                     </label>
 
                     <label class="block">
-                        <span class="font-mono text-[11px] uppercase tracking-wider text-ink/50"><span class="text-accent">02</span> Email</span>
-                        <input required name="email" type="email" placeholder="vous@exemple.com"
+                        <span class="font-mono text-[11px] uppercase tracking-wider text-ink/50"><span class="text-accent">02</span> {{ libelles[1].left }}</span>
+                        <input required name="email" type="email" placeholder="{{ libelles[1].right }}"
                                class="mt-2 w-full border-0 border-b border-ink/30 bg-transparent px-0 py-3 font-body text-base outline-none transition-colors duration-200 placeholder:text-ink/35 focus:border-accent">
                     </label>
                 </div>
 
                 <label class="mt-8 block">
-                    <span class="font-mono text-[11px] uppercase tracking-wider text-ink/50"><span class="text-accent">03</span> Sujet</span>
-                    <input name="subject" type="text" placeholder="Site, identité, refonte…"
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-ink/50"><span class="text-accent">03</span> {{ libelles[2].left }}</span>
+                    <input name="subject" type="text" placeholder="{{ libelles[2].right }}"
                            class="mt-2 w-full border-0 border-b border-ink/30 bg-transparent px-0 py-3 font-body text-base outline-none transition-colors duration-200 placeholder:text-ink/35 focus:border-accent">
                 </label>
 
                 <label class="mt-8 block">
-                    <span class="font-mono text-[11px] uppercase tracking-wider text-ink/50"><span class="text-accent">04</span> Message</span>
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-ink/50"><span class="text-accent">04</span> {{ libelles[3].left }}</span>
                     <textarea required name="message" rows="4" minlength="10"
-                              placeholder="Décrivez le contexte, l'objectif, et une contrainte clé."
+                              placeholder="{{ libelles[3].right }}"
                               class="mt-2 w-full resize-none border-0 border-b border-ink/30 bg-transparent px-0 py-3 font-body text-base outline-none transition-colors duration-200 placeholder:text-ink/35 focus:border-accent"></textarea>
                 </label>
 
@@ -80,7 +89,7 @@
                     {% endif %}
                     <button type="submit"
                             class="group inline-flex items-center gap-3 border border-ink bg-ink px-5 py-3 text-sm font-semibold text-paper transition-colors duration-200 hover:border-accent hover:bg-accent focus:border-accent focus:bg-accent">
-                        Envoyer <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+                        {{ data.submit_label|default('Envoyer') }} <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
                     </button>
                 </div>
             </form>

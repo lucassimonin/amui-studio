@@ -205,6 +205,35 @@ class FrontSmokeTest extends DatabaseWebTestCase
         $this->assertNull($this->em->getRepository(ContactMessage::class)->findOneBy(['email' => 'robot@spam.tld']));
     }
 
+    public function testEnglishPageIsCanonicalToItselfAndDeclaresItsTranslations(): void
+    {
+        $crawler = $this->client->request('GET', '/en');
+        $this->assertResponseIsSuccessful();
+
+        // La version anglaise se déclarait canonique vers la française : elle
+        // demandait ainsi à Google de ne pas l'indexer.
+        $this->assertStringEndsWith('/en', $crawler->filter('link[rel="canonical"]')->attr('href'));
+
+        $alternates = $crawler->filter('link[rel="alternate"]');
+        $this->assertSame(3, $alternates->count(), 'fr, en et x-default');
+        $this->assertStringEndsWith(
+            '/',
+            $crawler->filter('link[hreflang="x-default"]')->attr('href'),
+            'x-default doit désigner la langue par défaut'
+        );
+    }
+
+    public function testContactFormLabelsFollowThePageLanguage(): void
+    {
+        $anglais = $this->client->request('GET', '/en')->filter('form[aria-label]')->text();
+        $this->assertStringContainsString('Name', $anglais);
+        $this->assertStringContainsString('Send', $anglais);
+        $this->assertStringNotContainsString('Envoyer', $anglais);
+
+        $francais = $this->client->request('GET', '/')->filter('form[aria-label]')->text();
+        $this->assertStringContainsString('Envoyer', $francais);
+    }
+
     public function testValidContactSubmissionIsStoredForTheBackOffice(): void
     {
         $crawler = $this->client->request('GET', '/');

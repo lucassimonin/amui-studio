@@ -34,6 +34,13 @@ class ContactSimpleBlock extends AbstractBlockType
             ->add('infos_label', TextType::class, ['label' => 'Libellé au-dessus de l\'email', 'required' => false, 'help' => 'Ex : Écrivez-nous'])
             ->add('email', TextType::class, ['label' => 'Email affiché', 'required' => false])
             ->add('phone', TextType::class, ['label' => 'Téléphone affiché', 'required' => false])
+            ->add('form_labels', TextareaType::class, [
+                'label' => 'Libellés du formulaire (un par ligne : libellé | texte d\'exemple)',
+                'required' => false,
+                'attr' => ['rows' => 4],
+                'help' => "Dans l'ordre : nom, email, sujet, message. Permet de traduire le formulaire.",
+            ])
+            ->add('submit_label', TextType::class, ['label' => 'Bouton d\'envoi', 'required' => false])
             ->add('form_note', TextType::class, ['label' => 'Note sous le formulaire', 'required' => false])
             ->add('recipient', TextType::class, ['label' => 'Email destinataire des demandes', 'required' => false, 'help' => 'Vide = email de contact des réglages généraux']);
     }
@@ -48,6 +55,8 @@ class ContactSimpleBlock extends AbstractBlockType
             'infos_label' => 'Écrivez-nous',
             'email' => '',
             'phone' => '',
+            'form_labels' => "Nom | Votre nom\nEmail | vous@exemple.com\nSujet | Site, identité, refonte…\nMessage | Décrivez le contexte, l'objectif, et une contrainte clé.",
+            'submit_label' => 'Envoyer',
             'form_note' => 'En envoyant, vous acceptez un retour par email.',
             'recipient' => '',
         ];
