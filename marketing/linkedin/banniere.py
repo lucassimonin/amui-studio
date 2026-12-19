@@ -27,6 +27,8 @@ PROFIL = ICI / 'profil'
 EVENT = ICI / 'event'
 
 ENCRE, PAPIER, ACCENT = '#0B0B0B', '#F2EFE9', '#E11D48'
+# La charte d'amuï event, relevée sur ses propres fichiers : crème et noir.
+CREME, NOIR = '#FCF9F2', '#111111'   # crème relevé au pixel sur leurs affiches
 
 POLICES = ('<link href="https://fonts.googleapis.com/css2?'
            'family=Lexend:wght@400;900&family=Inter:wght@400&'
@@ -102,28 +104,38 @@ def profil_html() -> str:
 
 
 def event_html() -> str:
-    """Couverture de la Page amuï event — 2256 × 382, en inversé.
+    """Couverture de la Page amuï event — 2256 × 382.
 
-    Le site de l'event (amui.fr) est sur fond papier, typographie encre : la
-    bannière reprend ce contraste. Même architecture que celle du studio, fonds
-    échangés — les deux Pages se lisent comme deux faces d'une même marque.
+    amuï event a sa propre charte, antérieure à celle du studio : fond crème,
+    noir, un logotype gras et un sous-titre en capitales très étroites, avec
+    des dessins au trait (feu d'artifice, verre à cocktail). On ne lui applique
+    donc pas la typographie du studio : la bannière est composée **avec ses
+    propres éléments**, repris du dossier « AMUI event logo ».
+
+    Oswald tient lieu du condensé de la charte — on n'a pas le fichier de la
+    fonte d'origine, mais la couleur de gris est la même.
     """
-    style = COMMUN % {'E': PAPIER, 'P': ENCRE, 'A': ENCRE, 'filet': 18} + """
- body{width:2256px;height:382px}
- .texte{left:620px;top:50%;transform:translateY(-50%)}
- .phrase{font-size:82px}
- .ligne{font-size:30px;letter-spacing:.16em;margin-top:26px;color:rgba(11,11,11,.58)}
- .marque{right:-200px;top:50%;transform:translateY(-50%);font-size:620px;
-         -webkit-text-stroke:11px rgba(11,11,11,.16)}
- .marque .points{display:none}
-"""
-    return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">{POLICES}
-<style>{style}</style></head><body>
+    feu = EVENT / 'affiches' / 'feu-artifice.png'
+    return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;500&display=swap" rel="stylesheet">
+<style>
+ *{{margin:0;padding:0;box-sizing:border-box}}
+ body{{width:2256px;height:382px;background:{CREME};color:{NOIR};overflow:hidden;
+      position:relative;font-family:Oswald,sans-serif}}
+ .filet{{position:absolute;top:0;left:0;right:0;height:14px;background:{NOIR}}}
+ /* Les 560 px de gauche restent vides : LinkedIn y pose le logo de la Page. */
+ .texte{{position:absolute;left:620px;top:50%;transform:translateY(-50%);z-index:2}}
+ .phrase{{font-weight:500;font-size:92px;line-height:1.02;letter-spacing:.012em;
+         text-transform:uppercase}}
+ .ligne{{font-weight:300;font-size:30px;letter-spacing:.3em;margin-top:26px;
+        text-transform:uppercase;color:rgba(17,17,17,.62)}}
+ .feu{{position:absolute;right:90px;top:50%;transform:translateY(-54%);height:300px}}
+</style></head><body>
  <div class="filet"></div>
- <div class="marque">amu{TREMA}</div>
+ <img class="feu" src="file://{feu}">
  <div class="texte">
-   <div class="phrase">Dénicheur de lieux,<br>créateur d'instants<span class="pt">.</span></div>
-   <div class="ligne">Montpellier · Sud de la France · amuï event</div>
+   <div class="phrase">Dénicheur de lieux,<br>créateur d'instants.</div>
+   <div class="ligne">Montpellier · Sud de la France</div>
  </div>
 </body></html>"""
 
@@ -238,15 +250,13 @@ if __name__ == '__main__':
            note='Profil personnel — la photo est ronde et mord sur la bannière : '
                 'ici le logo en attendant une vraie photo.')
 
-    # Le logo de l'event, c'est le même signe sur fond papier : la Page sœur se
-    # reconnaît au premier coup d'œil sans se confondre avec celle du studio.
-    (EVENT / 'logo-event.png').write_bytes((PAGE / 'logo-papier.png').read_bytes())
+    # Le logo de la Page event est son propre monogramme, découpé de a.png.
     apercu(ICI / 'apercu-event.jpg', EVENT / 'banniere-event.png', EVENT / 'logo-event.png',
            h=480, top=-60, taille=140, rayon='12px', creux=96,
            nom='amuï event', bouton='Nous contacter',
            slogan='Dénicheur de lieux, créateur d’instants. Recherche de lieux exclusifs, '
                   'direction artistique et coordination technique.',
            meta='Services événementiels · Montpellier, Occitanie',
-           note='Page amuï event — fonds inversés par rapport au studio, même signe.')
+           note='Page amuï event — sa charte à elle : crème, noir, ses propres dessins.')
     print('Aperçus :', ICI / 'apercu-page.jpg', ICI / 'apercu-profil.jpg',
           ICI / 'apercu-event.jpg')

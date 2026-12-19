@@ -468,13 +468,57 @@ Et quand le lieu est juste, la moitié du travail est faite.
 **Même règle que pour le studio** : publier depuis le profil de Noa, relayer par la Page,
 le lien en premier commentaire et pas dans le texte.
 
-## 5.5 Ce qu'il reste
+## 5.5 La charte de l'event est la sienne, pas celle du studio
 
-- Cocher la case de certification et créer la Page (voir la conversation : je ne signe pas
-  d'attestation à ta place).
-- Téléverser la bannière, coller la description, régler le bouton d'action.
-- Renseigner le site web une fois l'adresse de l'event connue.
+amuï event a son identité, antérieure : **crème `#FCF9F2` et noir `#111111`**, un logotype
+gras, un sous-titre « AGENCE ÉVÉNEMENTIELLE » en capitales très étroites, et des dessins au
+trait (feu d'artifice, verre à cocktail). Ses fichiers d'origine sont dans
+`~/Local Sites/amui-event/AMUI event logo/`, recopiés ici dans `event/affiches/` :
+
+| Fichier | Origine | Usage |
+|---|---|---|
+| `monogramme.png` | `a.png` | source du logo de la Page |
+| `logo-event.png` | recadré au carré depuis le monogramme | **logo de la Page** — le « ä » reste lisible à 60 px, le logotype complet non |
+| `affiche-feu-artifice.png` | `2.png` | visuel du post 1 |
+| `affiche-cocktail.png` | `1.png` | visuel du post 2 |
+| `affiche-logotype.png` | `3.png` | visuel du post 3 |
+| `feu-artifice.png` | découpé de l'affiche 2 | élément de la bannière |
+
+**La bannière `event/banniere-event.png` n'utilise donc pas Lexend** : elle est composée avec
+leur feu d'artifice et Oswald, qui tient lieu du condensé de la charte (on n'a pas le fichier
+de la fonte d'origine). Le fond est relevé au pixel sur leurs affiches — avec le crème du
+studio, le dessin importé laissait un rectangle visible.
+
+## 5.6 État au 19 décembre 2026
+
+Page créée : **`linkedin.com/company/amui-event`**, id 147158001.
+
+| Champ | Valeur |
+|---|---|
+| Logo | le monogramme « ä » |
+| Bannière | `event/banniere-event.png` |
+| Slogan | 105/120 |
+| Description | la 5.2, 1 324 caractères |
+| Spécialisations | 20 |
+| Adresse | 1348 Avenue Raymond Dugrand, 34000 Montpellier — « Showroom - Marché du Lez », lieu principal |
+| Année de création | 2023 (SAS NOMAD, immatriculée le 14/11/2023) |
+| Bouton | Consulter le site web → amuï.com, messagerie activée |
+
+Posts : **1 publié le 19/12**, **2 programmé le 22/12 à 9h**, **3 programmé le 06/01 à 9h**.
+
+### Deux pièges rencontrés, à ne pas réapprendre
+
+1. **Le formulaire « Modifier la page » ne recharge pas la description.** Rouvre l'onglet
+   Détails et le champ « Vue d'ensemble » est vide, alors que la Page l'affiche bien.
+   Enregistrer quoi que ce soit depuis cet onglet **efface la description**. Toujours la
+   recoller avant de cliquer Enregistrer.
+2. **Une valeur posée par script dans ce champ n'est pas enregistrée** si elle ne passe pas
+   par le setter natif + un événement `input` : LinkedIn sauvegarde alors du vide, sans
+   message d'erreur.
+
+## 5.7 Ce qu'il reste
+
+- Supprimer le post de lancement de février sur la Page `amuï` (le texte est sauvegardé en 5.3).
 - Lier les deux Pages entre elles : un post de chaque côté qui présente l'autre activité.
-
-Et dans la foulée : ajouter le lien du site sur la Page, et le lien de la Page sur ton
-profil — LinkedIn fait circuler la visite entre les deux.
+- Ajouter le lien de la Page sur ton profil — LinkedIn fait circuler la visite entre les deux.
+- Brancher le lien de la Page studio dans le réglage `linkedin` des fixtures (voir § 4).
