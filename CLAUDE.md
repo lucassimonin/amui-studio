@@ -119,8 +119,9 @@ Le reste (entités, contrôleurs, admin, services, config, déploiement) provien
 
 - `MAILER_DSN` sur le serveur : tant qu'il n'est pas configuré, les messages du formulaire n'arrivent
   pas par email (ils restent consultables dans Admin → Messages).
-- Mentions légales incomplètes : statut juridique, SIRET, adresse, directeur de la publication
-  (les emplacements sont signalés en commentaire dans `AppFixtures::loadLegalPage()`).
-- Réglages à renseigner : téléphone (vide, donc masqué partout), lien LinkedIn (pointe vers l'accueil
-  du réseau), compte Instagram à ajouter quand il existera.
+- Mentions légales : il ne manque plus que le **montant du capital social** (la page renvoie au RCS,
+  alors que l'art. R123-237 demande le chiffre). Statut juridique, SIREN/SIRET, TVA, adresse et
+  directeur de la publication sont renseignés et vérifiés au registre.
+- Réglages à renseigner : téléphone (vide, donc masqué partout), compte Instagram quand il existera.
+  Le lien LinkedIn pointe désormais sur la Page `linkedin.com/company/amuï`.
 - Projets sans lien faute de mise en ligne : JEANMICH, BDL, BH Électricité, Côté Carnon.
