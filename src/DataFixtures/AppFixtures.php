@@ -206,11 +206,11 @@ class AppFixtures extends Fixture
                     ],
                     [
                         'image' => '/images/projets/proutbox.webp',
-                        'image_alt' => "Aperçu de Prout Box, application façon boîte à meuh",
+                        'image_alt' => 'Aperçu du site de Prout Box, le party game des prouts',
                         'title' => 'Prout Box',
-                        'meta' => 'Application iOS · Sons · Jeu',
-                        'year' => '',
-                        'url' => '',
+                        'meta' => 'Application iOS · Party game · Site',
+                        'year' => '2026',
+                        'url' => 'https://proutbox.com',
                     ],
                     [
                         'image' => '/images/projets/jats-power.webp',
@@ -461,11 +461,11 @@ class AppFixtures extends Fixture
                     ],
                     [
                         'image' => '/images/projets/proutbox.webp',
-                        'image_alt' => "Preview of Prout Box, a sound-box style app",
+                        'image_alt' => 'Preview of the Prout Box website, a party game',
                         'title' => 'Prout Box',
-                        'meta' => 'iOS app · Sounds · Fun',
-                        'year' => '',
-                        'url' => '',
+                        'meta' => 'iOS app · Party game · Website',
+                        'year' => '2026',
+                        'url' => 'https://proutbox.com',
                     ],
                     [
                         'image' => '/images/projets/jats-power.webp',
