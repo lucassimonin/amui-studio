@@ -1,12 +1,20 @@
-# Kit LinkedIn — amuï studio + Noa Madar
+# Kit LinkedIn — amuï, amuï event + Noa Madar
 
-Deux comptes, deux rôles :
+Trois comptes, trois rôles :
 
-- **la Page entreprise** `amuï studio` — c'est elle qui parle du travail, c'est son lien
-  qui ira dans le pied de page du site ;
-- **ton profil personnel** `Noa Madar` — c'est lui qui fait exister la Page. Sur LinkedIn,
-  une publication de page touche beaucoup moins de monde qu'une publication de personne.
-  **La règle : tu publies depuis ton profil, et la Page relaie.**
+- **la Page `amuï`** — le studio web. C'est elle qui parle du travail, c'est son lien
+  qui ira dans le pied de page du site. Créée, remplie, en ligne :
+  [linkedin.com/company/amuï](https://www.linkedin.com/company/amu%C3%AF/)
+- **la Page `amuï event`** — l'activité événementielle (le site amui.fr : recherche de
+  lieux, direction artistique, coordination technique, showroom du Marché du Lez).
+  Voir le §5.
+- **ton profil personnel** `Noa Madar` — c'est lui qui fait exister les deux Pages. Sur
+  LinkedIn, une publication de page touche beaucoup moins de monde qu'une publication de
+  personne. **La règle : tu publies depuis ton profil, et la Page relaie.**
+
+Les deux Pages portent le même signe, fonds inversés : le studio sur fond encre avec le
+carré rouge, l'event sur fond papier — comme leurs deux sites. On voit que c'est la même
+maison sans les confondre.
 
 Les images se régénèrent :
 
@@ -14,9 +22,9 @@ Les images se régénèrent :
 python3 marketing/linkedin/banniere.py
 ```
 
-Les deux planches `apercu-page.jpg` et `apercu-profil.jpg` montrent le rendu **avec le logo
-et la photo par-dessus** : c'est comme ça que LinkedIn affiche les bannières, le bas-gauche
-est donc laissé vide exprès.
+Les trois planches `apercu-page.jpg`, `apercu-profil.jpg` et `apercu-event.jpg` montrent le
+rendu **avec le logo et la photo par-dessus** : c'est comme ça que LinkedIn affiche les
+bannières, le bas-gauche est donc laissé vide exprès.
 
 ---
 
@@ -324,6 +332,69 @@ Le pied de page du site pointe encore sur l'accueil du réseau. L'adresse vit da
 `linkedin`, **chargé depuis les fixtures** (`AppFixtures.php`, ligne 54) : la modifier dans
 l'admin suffit en local, mais la prochaine synchronisation de contenu l'écraserait. Donc :
 corriger la valeur dans les fixtures, puis bumper `CONTENT_VERSION`. Dis-le-moi, je le fais.
+
+---
+
+# 5. La Page amuï event
+
+L'activité événementielle a sa propre Page, séparée : elle vise un autre public, et une Page
+LinkedIn n'accepte **qu'un seul secteur**. Mélanger les deux aurait rendu les deux illisibles.
+
+## 5.1 Les champs
+
+| Champ | Valeur |
+|---|---|
+| Nom | `amuï event` |
+| URL publique | `linkedin.com/company/amui-event` |
+| Secteur | Événementiel |
+| Taille | 2-10 employés |
+| Type | Société civile/Société commerciale/Autres types de sociétés |
+| Logo | `event/logo-event.png` (le signe sur fond papier) |
+| Bannière | `event/banniere-event.png` — 1128 × 191, fichier au double |
+| Site web | **à déterminer** : amui.fr bascule sur le portfolio du studio, l'event doit retrouver une adresse |
+
+**Slogan** (105 caractères sur 120) :
+
+```
+Dénicheur de lieux, créateur d'instants. Lieux exclusifs, direction artistique et coordination technique.
+```
+
+## 5.2 « Description » de la Page event
+
+Écrite à partir du contenu réel d'amui.fr, rien d'inventé :
+
+```
+amuï event déniche des lieux de caractère et orchestre ce qui s'y passe.
+
+amuï signifie « ensemble ». Plus qu'une agence, nous sommes des dénicheurs de lieux : demeures privées, mas isolés, restaurants authentiques, lofts industriels. Nous sélectionnons des terrains d'expression à part pour les entreprises comme pour les particuliers, puis nous pilotons le projet de bout en bout.
+
+CE QU'ON FAIT
+
+• Recherche de lieux — une sélection confidentielle, construite au fil des années dans tout le Sud de la France.
+• Conception d'ambiances — scénographie, art de la table, mise en scène de l'expérience.
+• Direction artistique — identité de l'événement, supports de communication, création graphique dédiée.
+• Coordination technique — gestion des prestataires, logistique, pilotage intégral le jour J.
+
+LE SHOWROOM
+
+Au cœur du Marché du Lez à Montpellier, notre ancien atelier moto est devenu un espace brut et entièrement équipé : présentations de collections, vernissages et expositions, lancements de produits, réunions avec vidéo-projection et restauration sur mesure.
+
+NOS PARTENAIRES
+
+Nous travaillons avec une sélection d'experts — lieux, cuisines, talents — qui partagent la même exigence. Pour les rejoindre, écrivez-nous.
+
+Basés à Montpellier, nous nous déplaçons dans tout le Sud de la France.
+
+Écrire : hello@amui.fr
+```
+
+## 5.3 Ce qu'il reste
+
+- Cocher la case de certification et créer la Page (voir la conversation : je ne signe pas
+  d'attestation à ta place).
+- Téléverser la bannière, coller la description, régler le bouton d'action.
+- Renseigner le site web une fois l'adresse de l'event connue.
+- Lier les deux Pages entre elles : un post de chaque côté qui présente l'autre activité.
 
 Et dans la foulée : ajouter le lien du site sur la Page, et le lien de la Page sur ton
 profil — LinkedIn fait circuler la visite entre les deux.

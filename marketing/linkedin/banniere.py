@@ -24,6 +24,7 @@ from generer import capture  # noqa: E402  (Chrome headless, prend une taille de
 ICI = pathlib.Path(__file__).resolve().parent
 PAGE = ICI / 'page'
 PROFIL = ICI / 'profil'
+EVENT = ICI / 'event'
 
 ENCRE, PAPIER, ACCENT = '#0B0B0B', '#F2EFE9', '#E11D48'
 
@@ -96,6 +97,33 @@ def profil_html() -> str:
  <div class="texte">
    <div class="phrase">Je dessine, je développe,<br>et je mets en ligne<span class="pt">.</span></div>
    <div class="ligne">Fondateur · amuï studio · Montpellier</div>
+ </div>
+</body></html>"""
+
+
+def event_html() -> str:
+    """Couverture de la Page amuï event — 2256 × 382, en inversé.
+
+    Le site de l'event (amui.fr) est sur fond papier, typographie encre : la
+    bannière reprend ce contraste. Même architecture que celle du studio, fonds
+    échangés — les deux Pages se lisent comme deux faces d'une même marque.
+    """
+    style = COMMUN % {'E': PAPIER, 'P': ENCRE, 'A': ENCRE, 'filet': 18} + """
+ body{width:2256px;height:382px}
+ .texte{left:620px;top:50%;transform:translateY(-50%)}
+ .phrase{font-size:82px}
+ .ligne{font-size:30px;letter-spacing:.16em;margin-top:26px;color:rgba(11,11,11,.58)}
+ .marque{right:-200px;top:50%;transform:translateY(-50%);font-size:620px;
+         -webkit-text-stroke:11px rgba(11,11,11,.16)}
+ .marque .points{display:none}
+"""
+    return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">{POLICES}
+<style>{style}</style></head><body>
+ <div class="filet"></div>
+ <div class="marque">amu{TREMA}</div>
+ <div class="texte">
+   <div class="phrase">Dénicheur de lieux,<br>créateur d'instants<span class="pt">.</span></div>
+   <div class="ligne">Montpellier · Sud de la France · amuï event</div>
  </div>
 </body></html>"""
 
@@ -188,6 +216,12 @@ if __name__ == '__main__':
     capture(doc, PROFIL / 'banniere-profil.png', 3168, 792)
     print('·', 'banniere-profil.png')
 
+    # Seconde Page : amuï event, l'activité événementielle (amui.fr)
+    EVENT.mkdir(parents=True, exist_ok=True)
+    doc.write_text(event_html())
+    capture(doc, EVENT / 'banniere-event.png', 2256, 382)
+    print('·', 'banniere-event.png')
+
     apercu(ICI / 'apercu-page.jpg', PAGE / 'banniere-page.png', PAGE / 'logo-rouge.png',
            h=480, top=-60, taille=140, rayon='12px', creux=96,
            nom='amuï studio', bouton='Nous contacter',
@@ -203,4 +237,16 @@ if __name__ == '__main__':
            meta='La Grande-Motte, Occitanie, France · amuï.com',
            note='Profil personnel — la photo est ronde et mord sur la bannière : '
                 'ici le logo en attendant une vraie photo.')
-    print('Aperçus :', ICI / 'apercu-page.jpg', ICI / 'apercu-profil.jpg')
+
+    # Le logo de l'event, c'est le même signe sur fond papier : la Page sœur se
+    # reconnaît au premier coup d'œil sans se confondre avec celle du studio.
+    (EVENT / 'logo-event.png').write_bytes((PAGE / 'logo-papier.png').read_bytes())
+    apercu(ICI / 'apercu-event.jpg', EVENT / 'banniere-event.png', EVENT / 'logo-event.png',
+           h=480, top=-60, taille=140, rayon='12px', creux=96,
+           nom='amuï event', bouton='Nous contacter',
+           slogan='Dénicheur de lieux, créateur d’instants. Recherche de lieux exclusifs, '
+                  'direction artistique et coordination technique.',
+           meta='Services événementiels · Montpellier, Occitanie',
+           note='Page amuï event — fonds inversés par rapport au studio, même signe.')
+    print('Aperçus :', ICI / 'apercu-page.jpg', ICI / 'apercu-profil.jpg',
+          ICI / 'apercu-event.jpg')
