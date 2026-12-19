@@ -223,6 +223,20 @@ class FrontSmokeTest extends DatabaseWebTestCase
         );
     }
 
+    public function testEachPageDeclaresItsOwnLanguage(): void
+    {
+        // L'attribut lang était figé à « fr » dans le gabarit : la version
+        // anglaise s'annonçait française à Google et aux lecteurs d'écran,
+        // alors même que ses hreflang étaient corrects.
+        $fr = $this->client->request('GET', '/');
+        $this->assertResponseIsSuccessful();
+        $this->assertSame('fr', $fr->filter('html')->attr('lang'));
+
+        $en = $this->client->request('GET', '/en');
+        $this->assertResponseIsSuccessful();
+        $this->assertSame('en', $en->filter('html')->attr('lang'));
+    }
+
     public function testLegalNoticeExistsInBothLanguages(): void
     {
         $fr = $this->client->request('GET', '/mentions-legales');
