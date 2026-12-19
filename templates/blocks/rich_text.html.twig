@@ -6,7 +6,10 @@
                     <p class="font-mono text-[11px] uppercase tracking-wider text-accent">{{ data.kicker }}</p>
                 {% endif %}
                 {% if data.title %}
-                    <h2 class="mt-2 font-display text-4xl font-black leading-[0.95] tracking-tight sm:text-6xl">{{ data.title }}</h2>
+                    {# h1 quand le bloc porte le titre de la page (mentions légales),
+                       h2 pour une section parmi d'autres. #}
+                    {% set niveau = data.level|default('h2') == 'h1' ? 'h1' : 'h2' %}
+                    <{{ niveau }} class="mt-2 font-display text-4xl font-black leading-[0.95] tracking-tight sm:text-6xl">{{ data.title }}</{{ niveau }}>
                 {% endif %}
             </div>
         {% endif %}

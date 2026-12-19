@@ -652,6 +652,8 @@ class AppFixtures extends Fixture
         $block->setType('rich_text')->setPosition(0)->setData([
             'kicker' => '',
             'title' => 'Mentions légales',
+            // Ce bloc porte le titre de la page : h1, pas h2.
+            'level' => 'h1',
             // Identité de l'éditeur : art. 6-III de la LCEN. Reprend mot pour mot les
             // mentions d'oplaa.pro, pour que tous les sites de SAS NOMAD concordent.
             // Manque encore le téléphone de l'éditeur, que la loi demande aussi.
@@ -679,6 +681,8 @@ class AppFixtures extends Fixture
         $block->setType('rich_text')->setPosition(0)->setData([
             'kicker' => '',
             'title' => 'Legal notice',
+            // Ce bloc porte le titre de la page : h1, pas h2.
+            'level' => 'h1',
             // Traduction de la version française : mêmes informations, même ordre.
             // L'identité de la société reste telle qu'enregistrée en France.
             'content' => "<h2>Publisher</h2>\n<p>The amui.fr website is published by <strong>SAS NOMAD</strong>, which operates the <strong>amuï studio</strong> brand, a digital studio building custom websites and apps.</p>\n<p>Company name: NOMAD · Legal form: société par actions simplifiée (SAS), a French simplified joint-stock company · Registered with the Montpellier Trade and Companies Register · Share capital as filed with that register</p>\n<p>SIREN: 982 466 708 · SIRET (registered office): 982 466 708 00012 · EU VAT number: FR40 982 466 708</p>\n<p>Registered office: 55 avenue de Melgueil, 34280 La Grande-Motte, France</p>\n<p>Publication director: Noa Madar, president of SAS NOMAD</p>\n<p>Contact: <a href=\"mailto:hello@amui.fr\">hello@amui.fr</a></p>\n<h2>Hosting</h2>\n<p>OVH SAS — 2 rue Kellermann, 59100 Roubaix, France — <a href=\"https://www.ovhcloud.com\">ovhcloud.com</a> — +33 9 72 10 10 07</p>\n<h2>Intellectual property</h2>\n<p>All content on this site (text, logotype, graphics, layout) belongs to SAS NOMAD (amuï studio) unless stated otherwise. Any reproduction, even partial, is forbidden without prior written permission.</p>\n<p>The project visuals shown in the portfolio remain the property of their respective owners and appear here as references.</p>\n<h2>Personal data</h2>\n<p>The information sent through the contact form (name, email, subject, message) is used only to answer your enquiry. It is held by SAS NOMAD (amuï studio) as data controller, and is never sold or passed on. It is kept for as long as handling the enquiry requires.</p>\n<p>Under the General Data Protection Regulation (GDPR) and the French Data Protection Act, you may access, correct, erase, object to, restrict and port your data. To do so, write to <a href=\"mailto:hello@amui.fr\">hello@amui.fr</a>. You may also lodge a complaint with the CNIL, the French data protection authority (<a href=\"https://www.cnil.fr\">cnil.fr</a>).</p>\n<h2>Cookies</h2>\n<p>This site sets no advertising or analytics cookies. Only a technical session cookie is used to secure the contact form; it is strictly necessary for the site to work and requires no consent.</p>\n<h2>Credits</h2>\n<p>Design and development: amuï studio — Noa Madar.</p>",

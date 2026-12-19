@@ -3,7 +3,8 @@
 namespace App\Block\Type;
 
 use App\Block\AbstractBlockType;
-use Symfony\Component\Form\Extension\Core\Type\TextareaType;
+use App\Form\RichTextType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 
@@ -29,11 +30,17 @@ class RichTextBlock extends AbstractBlockType
         $builder
             ->add('kicker', TextType::class, ['label' => 'Surtitre', 'required' => false])
             ->add('title', TextType::class, ['label' => 'Titre', 'required' => false])
-            ->add('content', TextareaType::class, [
-                'label' => 'Contenu (HTML)',
+            ->add('level', ChoiceType::class, [
+                'label' => 'Niveau du titre',
+                'required' => false,
+                'choices' => ['Titre de la page (H1)' => 'h1', 'Section (H2)' => 'h2'],
+                'placeholder' => false,
+                'help' => 'H1 quand ce bloc porte le titre de la page — une seule fois par page.',
+            ])
+            ->add('content', RichTextType::class, [
+                'label' => 'Contenu',
                 'required' => false,
                 'attr' => ['rows' => 12],
-                'help' => 'Balises autorisées : p, h2-h4, strong, em, a, ul, ol, li, br, img',
             ]);
     }
 
@@ -42,6 +49,7 @@ class RichTextBlock extends AbstractBlockType
         return [
             'kicker' => '',
             'title' => 'Titre',
+            'level' => 'h2',
             'content' => '<p>Votre contenu…</p>',
         ];
     }

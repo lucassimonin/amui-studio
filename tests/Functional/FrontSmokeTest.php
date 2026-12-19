@@ -155,7 +155,8 @@ class FrontSmokeTest extends DatabaseWebTestCase
         $this->client->request('GET', '/actualites');
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('h2', 'Actualités');
+        // Le titre du listing est le titre de la page : h1, pas h2.
+        $this->assertSelectorTextContains('h1', 'Actualités');
         $this->assertSelectorTextContains('main', '[ Journal ]');
     }
 
@@ -221,6 +222,22 @@ class FrontSmokeTest extends DatabaseWebTestCase
             $crawler->filter('link[hreflang="x-default"]')->attr('href'),
             'x-default doit désigner la langue par défaut'
         );
+    }
+
+    public function testEveryPageHasExactlyOneTopLevelHeading(): void
+    {
+        // Les mentions légales et les actualités ouvraient sur un h2 : le titre
+        // de la page se retrouvait au même niveau que ses propres sections, et
+        // aucune des deux n'avait de h1 pour les lecteurs d'écran.
+        foreach (['/', '/en', '/mentions-legales', '/en/legal-notice', '/actualites'] as $url) {
+            $crawler = $this->client->request('GET', $url);
+            $this->assertResponseIsSuccessful(sprintf('%s doit répondre', $url));
+            $this->assertSame(
+                1,
+                $crawler->filter('h1')->count(),
+                sprintf('%s doit avoir un h1 et un seul', $url)
+            );
+        }
     }
 
     public function testEachPageDeclaresItsOwnLanguage(): void
