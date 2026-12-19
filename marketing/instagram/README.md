@@ -25,8 +25,8 @@ on modifie le script, pas l'image.
   en rond à 32 px, la taille où Instagram les affiche le plus souvent.
   **Le même rouge sert de logo à la Page LinkedIn** (`marketing/linkedin/page/logo-rouge.png`,
   recadré pour un carré arrondi) : on reconnaît le compte d'un réseau à l'autre.
-- **Lien** : `https://amuï.com` — si Instagram refuse le tréma, coller `https://xn--amu-1ma.com`,
-  c'est la même adresse encodée
+- **Lien** : `https://amui.fr` — le portfolio du studio depuis la bascule du 19 décembre 2026.
+  Ne plus utiliser amuï.com : ce domaine sert désormais amuï event.
 - **Bouton de contact** : activer « E-mail ». Pas de numéro tant que le site n'en affiche pas.
 
 ## 2. La bio (133 caractères sur 150)

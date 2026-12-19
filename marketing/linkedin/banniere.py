@@ -74,7 +74,7 @@ def page_html() -> str:
  <div class="marque">amu{TREMA}</div>
  <div class="texte">
    <div class="phrase">Sites web &amp; applications<br>sur mesure<span class="pt">.</span></div>
-   <div class="ligne">Livrés en ligne, pas en maquette · amuï.com</div>
+   <div class="ligne">Livrés en ligne, pas en maquette · amui.fr</div>
  </div>
 </body></html>"""
 
@@ -226,7 +226,7 @@ if __name__ == '__main__':
            h=480, top=-60, taille=140, rayon='12px', creux=96,
            nom='amuï studio', bouton='Nous contacter',
            slogan='Sites web &amp; applications sur mesure. Press kit, vitrine, app iOS, outil métier.',
-           meta='Services de conception de sites web · La Grande-Motte, Occitanie · 1 abonné',
+           meta='Services et conseil en informatique · La Grande-Motte, Occitanie · 14 abonnés',
            note='Page entreprise — le logo recouvre le bas-gauche de la bannière, laissé vide pour lui.')
 
     apercu(ICI / 'apercu-profil.jpg', PROFIL / 'banniere-profil.png', PAGE / 'logo-noir.png',
@@ -234,7 +234,7 @@ if __name__ == '__main__':
            nom='Noa Madar', bouton='Suivre',
            slogan='Je conçois et développe des sites et des applications sur mesure — '
                   'du press kit à l’outil métier. Fondateur d’amuï studio.',
-           meta='La Grande-Motte, Occitanie, France · amuï.com',
+           meta='La Grande-Motte, Occitanie, France · amui.fr',
            note='Profil personnel — la photo est ronde et mord sur la bannière : '
                 'ici le logo en attendant une vraie photo.')
 

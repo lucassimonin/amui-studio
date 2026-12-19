@@ -83,8 +83,10 @@ Les tests tournent avec le PHP du système (`TEST_PHP`), **pas** avec `symfony p
 
 ## Site actuel
 
-En ligne sur **https://amuï.com** (`xn--amu-1ma.com`). amui.fr sert encore l'ancien site WordPress
-(présenté dans le portfolio sous « amuï event »).
+En ligne sur **https://amui.fr**. Les deux domaines ont été échangés le 19 décembre 2026 :
+amui.fr sert désormais ce portfolio, et **amuï.com (`xn--amu-1ma.com`) sert amuï event**, l'activité
+événementielle sous WordPress (présentée dans le portfolio sous « amuï event »). Toute mention de
+amuï.com comme adresse du studio est donc périmée — y compris dans les kits marketing.
 
 **Signature de la marque : le tréma.** Chaque « ï » est dessiné par la macro `front/_trema.html.twig`
 (un « ı » surmonté de deux points en accent, calés sur les métriques réelles de Lexend 900) ; le texte

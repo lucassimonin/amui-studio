@@ -36,7 +36,7 @@ bannières, le bas-gauche est donc laissé vide exprès.
 |---|---|
 | Nom | `amuï studio` |
 | URL publique | `linkedin.com/company/amui-studio` |
-| Site web | `https://amuï.com` — si LinkedIn refuse le tréma : `https://xn--amu-1ma.com` |
+| Site web | `https://amui.fr` — le portfolio du studio depuis la bascule du 19 décembre 2026 |
 | Secteur | Services de conception de sites web |
 | Taille | 1-10 employés |
 | Type | Société à capitaux privés |
@@ -51,7 +51,7 @@ bannières, le bas-gauche est donc laissé vide exprès.
 Sites web & applications sur mesure. Press kit, vitrine, app iOS, outil métier. Livrés en ligne, pas en maquette.
 ```
 
-**Bouton d'action** : « Nous contacter » → `https://xn--amu-1ma.com/#contact`
+**Bouton d'action** : « Nous contacter » → `https://amui.fr/#contact`
 
 **Hashtags de la Page** (trois maximum) : `#webdesign` `#developpementweb` `#montpellier`
 
@@ -88,7 +88,7 @@ QUELQUES PROJETS EN LIGNE
 
 RestoStock, coûts et stocks pour la restauration · Oplaa, planning d'équipe · Prout Box, application iOS sortie sur l'App Store · Chez Marcel et Bivouak Café, restauration dans l'Hérault · LUCAT1 et MOARASIÁ, press kits d'artistes · studio nogui, design produit · Ludorules, catalogue trilingue.
 
-Dix-neuf projets au portfolio, quatorze consultables en ligne : amuï.com
+Dix-neuf projets au portfolio, quatorze consultables en ligne : amui.fr
 
 COMMENT ÇA SE PASSE
 
@@ -164,7 +164,7 @@ Côté technique : Symfony et PHP pour les sites et les outils métier, Tailwind
 
 Un projet, une question, une idée encore floue : hello@amui.fr
 
-amuï.com
+amui.fr
 ```
 
 ## 2.5 Les autres sections, dans l'ordre où je les remplirais
@@ -185,7 +185,7 @@ Conception et développement de sites web et d'applications, de la direction art
 • Press kits et sites d'artistes : page web, PDF web et impression, mise en ligne sur domaine.
 • Hébergement, déploiement continu, maintenance et sauvegardes.
 
-Dix-neuf projets livrés. Portfolio : amuï.com
+Dix-neuf projets livrés. Portfolio : amui.fr
 ```
 
 - Ajoute en dessous les **compétences** rattachées à ce poste (LinkedIn le propose) : c'est
@@ -193,14 +193,14 @@ Dix-neuf projets livrés. Portfolio : amuï.com
 
 **Sélection** (section « Sélection », en haut du profil) : y épingler quatre liens, LinkedIn
 en fait des vignettes avec l'aperçu du site —
-`amuï.com` · `restostock.fr` · `oplaa.pro` · `proutbox.com`
+`amui.fr` · `restostock.fr` · `oplaa.pro` · `proutbox.com`
 
 **Compétences** — mets ces trois-là en avant : `Symfony` · `Développement web` ·
 `Conception de sites web`. Puis : PHP, Tailwind CSS, JavaScript, Twig, Doctrine, MySQL,
 Swift, SwiftUI, Supabase, SEO technique, Design système, Direction artistique, UI/UX,
 Accessibilité web, Docker, GitHub Actions, Netlify, Cloudflare Pages.
 
-**Coordonnées** : site `amuï.com`, e-mail `hello@amui.fr`.
+**Coordonnées** : site `amui.fr`, e-mail `hello@amui.fr`.
 Tu peux aussi y mettre Instagram quand le compte sera ouvert.
 
 **URL personnalisée** : `linkedin.com/in/noamadar` si elle est libre — à faire tout de suite,
@@ -246,7 +246,7 @@ Si vous avez un projet, même flou : écrivez-moi.
 #webdesign #developpementweb #montpellier
 ```
 
-*Premier commentaire :* `Le portfolio : https://xn--amu-1ma.com`
+*Premier commentaire :* `Le portfolio : https://amui.fr`
 
 ## Post 2 — un projet, raconté par le problème (RestoStock)
 
@@ -290,7 +290,7 @@ Un press kit en une semaine. Un site vitrine en deux à trois semaines. En ligne
 #webdesign #freelance #montpellier
 ```
 
-*Premier commentaire :* `Les formules : https://xn--amu-1ma.com/#formules`
+*Premier commentaire :* `Les formules : https://amui.fr/#formules`
 
 ## Post 4 — l'App Store (profil, ton plus léger)
 
@@ -351,7 +351,7 @@ LinkedIn n'accepte **qu'un seul secteur**. Mélanger les deux aurait rendu les d
 | Type | Société civile/Société commerciale/Autres types de sociétés |
 | Logo | `event/logo-event.png` (le signe sur fond papier) |
 | Bannière | `event/banniere-event.png` — 1128 × 191, fichier au double |
-| Site web | **à déterminer** : amui.fr bascule sur le portfolio du studio, l'event doit retrouver une adresse |
+| Site web | `https://amuï.com` — l'event récupère ce domaine à la bascule |
 
 **Slogan** (105 caractères sur 120) :
 
@@ -388,7 +388,87 @@ Basés à Montpellier, nous nous déplaçons dans tout le Sud de la France.
 Écrire : hello@amui.fr
 ```
 
-## 5.3 Ce qu'il reste
+## 5.3 Le post de lancement de février, à rapatrier
+
+Un post de lancement existe déjà, publié le **16/02/2026** sur la Page `amuï` — qui était
+alors la Page de l'event. 84 impressions, 2 réactions, illustré par le logotype
+« amuï — agence événementielle » sur fond de feu d'artifice.
+
+**LinkedIn ne sait pas déplacer une publication d'une Page à une autre.** Il faut le
+republier depuis `amuï event`, puis supprimer l'original. Son texte, sauvegardé ici :
+
+```
+Aujourd'hui, nous lançons officiellement la page LinkedIn d'AMUÏ.
+
+Plus qu'une agence événementielle, AMUÏ est née d'une envie simple : transformer vos moments importants en expériences mémorables, avec une touche de créativité et beaucoup d'engagement.
+
+Que ce soit pour des événements d'entreprise ou des moments privés, nous mettons notre expertise au service de vos projets pour concevoir l'exceptionnel.
+```
+
+Republier tel quel est possible, mais le post 1 ci-dessous dit la même chose en disant
+*quoi* — « dénicheur de lieux » est ce qui distingue l'agence, et il n'y figure pas.
+
+## 5.4 Les trois premiers posts d'amuï event
+
+### Post 1 — le lancement, version qui dit le métier
+
+```
+Une agence événementielle ne vend pas des événements. Elle vend des endroits où ils peuvent arriver.
+
+amuï event ouvre sa page LinkedIn. Depuis le début, notre travail commence par une chose : dénicher le lieu. Demeures privées, mas isolés, restaurants authentiques, lofts industriels — des endroits qui ne sont pas sur les plateformes, et qu'on a mis des années à réunir.
+
+Ensuite seulement vient le reste : la scénographie, la direction artistique, la coordination des prestataires, le pilotage le jour J.
+
+amuï signifie « ensemble ». C'est le mot qui résume le mieux la façon dont on travaille — avec des lieux, des cuisines et des talents choisis un par un.
+
+Entreprises comme particuliers, dans tout le Sud de la France. Et à Montpellier, notre propre showroom au Marché du Lez.
+
+Si vous cherchez un endroit pour quelque chose d'important : écrivez-nous.
+
+#evenementiel #montpellier #lieuxdevenements
+```
+
+### Post 2 — le showroom, le plus concret
+
+```
+Un ancien atelier moto au Marché du Lez. C'est notre showroom.
+
+On a gardé le béton, les traces au sol, la hauteur sous plafond. On a ajouté l'éclairage, la vidéo-projection, l'équipement nécessaire pour recevoir — et rien d'autre. Un lieu brut ne se décore pas, il se révèle.
+
+Ce qu'on y accueille :
+
+→ Présentations de collections : vos pièces méritent mieux qu'un portant dans une salle blanche.
+→ Vernissages, expositions, création en direct : l'âme de l'atelier devient le décor.
+→ Lancements de produits : une mise en situation réelle, pas un stand.
+→ Réunions et présentations VIP : vidéo-projection et restauration sur mesure.
+
+Un espace qui s'adapte à ce que vous y mettez, au lieu de l'inverse.
+
+Visite sur demande.
+
+#showroom #marchedulez #montpellier #evenementiel
+```
+
+### Post 3 — comment un lieu se trouve
+
+```
+Les plus beaux lieux ne sont sur aucune plateforme. C'est tout le métier.
+
+Un mas isolé dont les propriétaires n'ont jamais fait de publicité. Une demeure privée qui n'ouvre que pour des gens recommandés. Un restaurant qui ne se privatise qu'en basse saison, et seulement si le projet lui plaît.
+
+Ces endroits-là ne se trouvent pas en cherchant. Ils se trouvent en connaissant — et ça prend des années.
+
+C'est pour ça qu'un brief chez nous ne commence jamais par un catalogue. Il commence par trois questions : combien de personnes, quelle saison, et surtout quelle sensation vous voulez que vos invités gardent. Le lieu découle de la réponse.
+
+Et quand le lieu est juste, la moitié du travail est faite.
+
+#evenementiel #lieuxdexception #suddelafrance
+```
+
+**Même règle que pour le studio** : publier depuis le profil de Noa, relayer par la Page,
+le lien en premier commentaire et pas dans le texte.
+
+## 5.5 Ce qu'il reste
 
 - Cocher la case de certification et créer la Page (voir la conversation : je ne signe pas
   d'attestation à ta place).

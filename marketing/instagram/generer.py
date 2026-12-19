@@ -57,7 +57,7 @@ HAUT = [
     ('Un seul<br>interlocuteur<span class="accent">.</span>',
      'Du premier mot à la mise en ligne.'),
     ('20 projets<br>en ligne<span class="accent">.</span>',
-     'amuï.com'),
+     'amui.fr'),
 ]
 # Rangée 2 : le logotype passe par-dessus, chaque case garde son étiquette
 MILIEU = ['Press kit', 'Site vitrine', 'Application']

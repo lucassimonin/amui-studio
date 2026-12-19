@@ -2,7 +2,7 @@
 
 CMS d'agence : pages construites en **blocs drag & drop**, **SEO natif** (meta, Open Graph, JSON-LD, sitemap, redirections 301 automatiques), **bibliothèque médias** (WebP + miniatures auto) et admin sur mesure.
 
-Site : **amuï studio** (portfolio one-page, FR + EN), en ligne sur https://amuï.com. MySQL sur le port **3307** (cohabite avec starter-kit).
+Site : **amuï studio** (portfolio one-page, FR + EN), en ligne sur https://amui.fr. MySQL sur le port **3307** (cohabite avec starter-kit).
 
 Le contenu (pages, réglages, projets) vit dans les fixtures : pour le changer en production, modifier `src/DataFixtures/AppFixtures.php` **et** incrémenter `CONTENT_VERSION` — le déploiement resynchronise alors la base sans toucher aux comptes, messages reçus, médias ni redirections.
 
