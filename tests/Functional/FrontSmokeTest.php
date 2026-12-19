@@ -33,10 +33,19 @@ class FrontSmokeTest extends DatabaseWebTestCase
 
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('#projets', '[ 01 ]');
-        $this->assertCount(19, $crawler->filter('#projets h3'));
+        $cartes = $crawler->filter('#projets h3')->count();
+        $this->assertSame(18, $cartes);
         $this->assertSelectorExists('#projets a[href="https://dj-noma.netlify.app"][target="_blank"]');
         // Les projets sans vrai lien (« # ») ne sont pas cliquables
         $this->assertCount(0, $crawler->filter('#projets a[href="#"]'));
+
+        // Le compteur du hero annonce le nombre de cartes : les deux se
+        // désynchronisaient dès qu'on retirait un projet de la grille.
+        $this->assertStringContainsString(
+            (string) $cartes.' ',
+            preg_replace('/\s+/', ' ', $crawler->filter('#top')->text()),
+            'le compteur « projets livrés » doit annoncer le nombre de cartes'
+        );
     }
 
     public function testOffersSectionListsPackagesAndOptions(): void

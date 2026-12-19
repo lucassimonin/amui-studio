@@ -128,7 +128,7 @@ class AppFixtures extends Fixture
                 'primary_link' => '#contact',
                 'secondary_label' => 'Voir les projets',
                 'secondary_link' => '#projets',
-                'stat_value' => '19',
+                'stat_value' => '18',
                 'stat_label' => 'projets livrés',
                 'stat_link' => '#projets',
             ]],
@@ -280,13 +280,16 @@ class AppFixtures extends Fixture
                         'year' => '2026',
                         'url' => '',
                     ],
-                    [
-                        'image' => 'https://nuans-salon.com/wp-content/uploads/2018/12/Nuans-marchedulez-ambiance1-min.png',
-                        'image_alt' => 'Aperçu du projet Nuans — salon de coiffure',
-                        'title' => 'Nuans',
-                        'meta' => 'E-commerce · UI System',
-                        'url' => '#',
-                    ],
+                    // Nuans retiré de la grille : le site n'est pas de nous, et sa
+                    // vignette était chargée depuis le serveur du salon. Gardé ici
+                    // commenté au cas où on le remette un jour.
+                    // [
+                    //     'image' => 'https://nuans-salon.com/wp-content/uploads/2018/12/Nuans-marchedulez-ambiance1-min.png',
+                    //     'image_alt' => 'Aperçu du projet Nuans — salon de coiffure',
+                    //     'title' => 'Nuans',
+                    //     'meta' => 'E-commerce · UI System',
+                    //     'url' => '#',
+                    // ],
                 ],
             ]],
             ['offer_list', [
@@ -385,7 +388,7 @@ class AppFixtures extends Fixture
                 'primary_link' => '#contact',
                 'secondary_label' => 'See projects',
                 'secondary_link' => '#projets',
-                'stat_value' => '19',
+                'stat_value' => '18',
                 'stat_label' => 'projects shipped',
                 'stat_link' => '#projets',
             ]],
@@ -537,13 +540,14 @@ class AppFixtures extends Fixture
                         'year' => '2026',
                         'url' => '',
                     ],
-                    [
-                        'image' => 'https://nuans-salon.com/wp-content/uploads/2018/12/Nuans-marchedulez-ambiance1-min.png',
-                        'image_alt' => 'Preview of the Nuans hair salon project',
-                        'title' => 'Nuans',
-                        'meta' => 'E-commerce · UI System',
-                        'url' => '#',
-                    ],
+                    // Voir la version française : Nuans est retiré de la grille.
+                    // [
+                    //     'image' => 'https://nuans-salon.com/wp-content/uploads/2018/12/Nuans-marchedulez-ambiance1-min.png',
+                    //     'image_alt' => 'Preview of the Nuans hair salon project',
+                    //     'title' => 'Nuans',
+                    //     'meta' => 'E-commerce · UI System',
+                    //     'url' => '#',
+                    // ],
                 ],
             ]],
             ['offer_list', [
