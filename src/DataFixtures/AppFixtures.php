@@ -128,7 +128,7 @@ class AppFixtures extends Fixture
                 'primary_link' => '#contact',
                 'secondary_label' => 'Voir les projets',
                 'secondary_link' => '#projets',
-                'stat_value' => '18',
+                'stat_value' => '17',
                 'stat_label' => 'projets livrés',
                 'stat_link' => '#projets',
             ]],
@@ -137,30 +137,14 @@ class AppFixtures extends Fixture
                 'index' => '01',
                 'title' => 'Projets',
                 'projects' => [
-                    [
-                        'image' => '/images/projets/echorun.webp',
-                        'image_alt' => "Aperçu d'EchoRun, application de course avec messages vocaux",
-                        'title' => 'EchoRun',
-                        'meta' => 'Application · Course à pied · Audio',
-                        'year' => '2026',
-                        'url' => 'https://echo-run.app',
-                    ],
-                    [
-                        'image' => '/images/projets/restostock.webp',
-                        'image_alt' => "Aperçu de RestoStock, application de suivi des coûts et des stocks en restauration",
-                        'title' => 'RestoStock',
-                        'meta' => 'Application web · Restauration · Coûts & stocks',
-                        'year' => '2026',
-                        'url' => 'https://restostock.fr',
-                    ],
-                    [
+[
                         'image' => '/images/projets/bivouak.webp',
                         'image_alt' => 'Aperçu du projet Bivouak Café',
                         'title' => 'Bivouak Café',
                         'meta' => 'Coffee shop · Lifestyle · One page',
                         'url' => 'https://www.bivouakcafe.fr',
                     ],
-                    [
+[
                         'image' => '/images/projets/oplaa.webp',
                         'image_alt' => "Aperçu d'Oplaa, application de planning d'équipe",
                         'title' => 'Oplaa',
@@ -168,31 +152,15 @@ class AppFixtures extends Fixture
                         'year' => '2026',
                         'url' => 'https://oplaa.pro',
                     ],
-                    [
-                        'image' => '/images/projets/jats-carnet.webp',
-                        'image_alt' => 'Aperçu du site de JATS, producteur de musique électronique',
-                        'title' => 'JATS — Le Carnet',
-                        'meta' => 'Site artiste · Presse · Booking',
+[
+                        'image' => '/images/projets/echorun.webp',
+                        'image_alt' => "Aperçu d'EchoRun, application de course avec messages vocaux",
+                        'title' => 'EchoRun',
+                        'meta' => 'Application · Course à pied · Audio',
                         'year' => '2026',
-                        'url' => 'https://jats-carnet.netlify.app',
+                        'url' => 'https://echo-run.app',
                     ],
-                    [
-                        'image' => '/images/projets/chez-marcel.webp',
-                        'image_alt' => 'Aperçu du site de Chez Marcel, restaurant et glacier à Palavas-les-Flots',
-                        'title' => 'Chez Marcel',
-                        'meta' => 'Restaurant · Glacier · Réservation',
-                        'year' => '',
-                        'url' => 'https://chezmarcel-palavas.fr',
-                    ],
-                    [
-                        'image' => '/images/projets/nogui.webp',
-                        'image_alt' => "Aperçu du site studio nogui, designer d'espaces et d'objets",
-                        'title' => 'studio nogui',
-                        'meta' => 'Design produit · Vitrine · Catalogue',
-                        'year' => '2026',
-                        'url' => 'https://nogui.fr',
-                    ],
-                    [
+[
                         'image' => '/images/projets/moarasia.webp',
                         'image_alt' => 'Aperçu du site de MOARASIÁ, duo de DJ et producteurs',
                         'title' => 'MOARASIÁ',
@@ -200,15 +168,7 @@ class AppFixtures extends Fixture
                         'year' => '2026',
                         'url' => 'https://moarasia.pages.dev',
                     ],
-                    [
-                        'image' => '/images/projets/lucat1.webp',
-                        'image_alt' => 'Aperçu du press kit de LUCAT1, DJ et producteur',
-                        'title' => 'LUCAT1',
-                        'meta' => 'Press kit · DJ · Booking',
-                        'year' => '2026',
-                        'url' => 'https://lucat1.netlify.app',
-                    ],
-                    [
+[
                         'image' => '/images/projets/proutbox.webp',
                         'image_alt' => 'Aperçu du site de Prout Box, le party game des prouts',
                         'title' => 'Prout Box',
@@ -216,23 +176,7 @@ class AppFixtures extends Fixture
                         'year' => '2026',
                         'url' => 'https://proutbox.com',
                     ],
-                    [
-                        'image' => '/images/projets/jats-power.webp',
-                        'image_alt' => 'Aperçu de la carte de visite numérique de JATS',
-                        'title' => 'JATS — La Carte',
-                        'meta' => 'One page · Carte numérique · Presse',
-                        'year' => '2026',
-                        'url' => 'https://power.jatsmusic.workers.dev',
-                    ],
-                    [
-                        'image' => '/images/projets/noma.webp',
-                        'image_alt' => 'Aperçu du site de Noma, DJ et producteur',
-                        'title' => 'Noma',
-                        'meta' => 'DJ · Portfolio artiste · Booking',
-                        'year' => '2026',
-                        'url' => 'https://dj-noma.netlify.app',
-                    ],
-                    [
+[
                         'image' => '/images/projets/ludorules.webp',
                         'image_alt' => 'Aperçu du site Ludorules, catalogue de jeux de cartes et de dés',
                         'title' => 'Ludorules',
@@ -240,7 +184,15 @@ class AppFixtures extends Fixture
                         'year' => '',
                         'url' => 'https://ludorules.com',
                     ],
-                    [
+[
+                        'image' => '/images/projets/noma.webp',
+                        'image_alt' => 'Aperçu du site de Noma, DJ et producteur',
+                        'title' => 'Noma',
+                        'meta' => 'DJ · Portfolio artiste · Booking',
+                        'year' => '2026',
+                        'url' => 'https://dj-noma.netlify.app',
+                    ],
+[
                         'image' => '/images/projets/amui-event.webp',
                         'image_alt' => 'Aperçu du site amuï event',
                         'title' => 'amuï event',
@@ -248,7 +200,23 @@ class AppFixtures extends Fixture
                         'year' => '',
                         'url' => 'https://xn--amu-1ma.com',
                     ],
-                    [
+[
+                        'image' => '/images/projets/jats-carnet.webp',
+                        'image_alt' => 'Aperçu du site de JATS, producteur de musique électronique',
+                        'title' => 'JATS — Le Carnet',
+                        'meta' => 'Site artiste · Presse · Booking',
+                        'year' => '2026',
+                        'url' => 'https://jats-carnet.netlify.app',
+                    ],
+[
+                        'image' => '/images/projets/jats-power.webp',
+                        'image_alt' => 'Aperçu de la carte de visite numérique de JATS',
+                        'title' => 'JATS — La Carte',
+                        'meta' => 'One page · Carte numérique · Presse',
+                        'year' => '2026',
+                        'url' => 'https://power.jatsmusic.workers.dev',
+                    ],
+[
                         'image' => '/images/projets/bois-jeanmich.webp',
                         'image_alt' => 'Aperçu du site JEANMICH, bois et dérivés du Sud',
                         'title' => 'JEANMICH',
@@ -256,15 +224,39 @@ class AppFixtures extends Fixture
                         'year' => '',
                         'url' => '',
                     ],
-                    [
-                        'image' => '/images/projets/bdl.webp',
-                        'image_alt' => 'Aperçu du site BDL, bières craft brassées localement',
-                        'title' => 'BDL',
-                        'meta' => 'Bières craft · Vitrine · Canette 3D',
+[
+                        'image' => '/images/projets/chez-marcel.webp',
+                        'image_alt' => 'Aperçu du site de Chez Marcel, restaurant et glacier à Palavas-les-Flots',
+                        'title' => 'Chez Marcel',
+                        'meta' => 'Restaurant · Glacier · Réservation',
                         'year' => '',
-                        'url' => '',
+                        'url' => 'https://chezmarcel-palavas.fr',
                     ],
-                    [
+[
+                        'image' => '/images/projets/restostock.webp',
+                        'image_alt' => "Aperçu de RestoStock, application de suivi des coûts et des stocks en restauration",
+                        'title' => 'RestoStock',
+                        'meta' => 'Application web · Restauration · Coûts & stocks',
+                        'year' => '2026',
+                        'url' => 'https://restostock.fr',
+                    ],
+[
+                        'image' => '/images/projets/nogui.webp',
+                        'image_alt' => "Aperçu du site studio nogui, designer d'espaces et d'objets",
+                        'title' => 'studio nogui',
+                        'meta' => 'Design produit · Vitrine · Catalogue',
+                        'year' => '2026',
+                        'url' => 'https://nogui.fr',
+                    ],
+[
+                        'image' => '/images/projets/lucat1.webp',
+                        'image_alt' => 'Aperçu du press kit de LUCAT1, DJ et producteur',
+                        'title' => 'LUCAT1',
+                        'meta' => 'Press kit · DJ · Booking',
+                        'year' => '2026',
+                        'url' => 'https://lucat1.netlify.app',
+                    ],
+[
                         'image' => '/images/projets/electricien.webp',
                         'image_alt' => 'Aperçu du site BH Électricité, artisan électricien à La Grande-Motte',
                         'title' => 'BH Électricité',
@@ -272,7 +264,7 @@ class AppFixtures extends Fixture
                         'year' => '',
                         'url' => '',
                     ],
-                    [
+[
                         'image' => '/images/projets/cote-carnon.webp',
                         'image_alt' => 'Aperçu du site Côté Carnon, conciergerie de locations saisonnières',
                         'title' => 'Côté Carnon',
@@ -280,6 +272,15 @@ class AppFixtures extends Fixture
                         'year' => '2026',
                         'url' => '',
                     ],
+                    // BDL retiré de la grille le 22/12/2026, le temps que le site sorte.
+                    // [
+                    //     'image' => '/images/projets/bdl.webp',
+                    //     'image_alt' => 'Aperçu du site BDL, bières craft brassées localement',
+                    //     'title' => 'BDL',
+                    //     'meta' => 'Bières craft · Vitrine · Canette 3D',
+                    //     'year' => '',
+                    //     'url' => '',
+                    // ],
                     // Nuans retiré de la grille : le site n'est pas de nous, et sa
                     // vignette était chargée depuis le serveur du salon. Gardé ici
                     // commenté au cas où on le remette un jour.
@@ -388,7 +389,7 @@ class AppFixtures extends Fixture
                 'primary_link' => '#contact',
                 'secondary_label' => 'See projects',
                 'secondary_link' => '#projets',
-                'stat_value' => '18',
+                'stat_value' => '17',
                 'stat_label' => 'projects shipped',
                 'stat_link' => '#projets',
             ]],
@@ -397,30 +398,14 @@ class AppFixtures extends Fixture
                 'index' => '01',
                 'title' => 'Projects',
                 'projects' => [
-                    [
-                        'image' => '/images/projets/echorun.webp',
-                        'image_alt' => "Preview of EchoRun, a running app with voice messages",
-                        'title' => 'EchoRun',
-                        'meta' => 'App · Running · Audio',
-                        'year' => '2026',
-                        'url' => 'https://echo-run.app',
-                    ],
-                    [
-                        'image' => '/images/projets/restostock.webp',
-                        'image_alt' => 'Preview of RestoStock, a food cost and stock tracking web app',
-                        'title' => 'RestoStock',
-                        'meta' => 'Web app · Restaurants · Costs & stock',
-                        'year' => '2026',
-                        'url' => 'https://restostock.fr',
-                    ],
-                    [
+[
                         'image' => '/images/projets/bivouak.webp',
                         'image_alt' => 'Preview of the Bivouak Café project',
                         'title' => 'Bivouak Café',
                         'meta' => 'Coffee shop · Lifestyle · One page',
                         'url' => 'https://www.bivouakcafe.fr',
                     ],
-                    [
+[
                         'image' => '/images/projets/oplaa.webp',
                         'image_alt' => 'Preview of Oplaa, a team scheduling web app',
                         'title' => 'Oplaa',
@@ -428,31 +413,15 @@ class AppFixtures extends Fixture
                         'year' => '2026',
                         'url' => 'https://oplaa.pro',
                     ],
-                    [
-                        'image' => '/images/projets/jats-carnet.webp',
-                        'image_alt' => 'Preview of the website of JATS, electronic music producer',
-                        'title' => 'JATS — Press kit',
-                        'meta' => 'Artist site · Press · Booking',
+[
+                        'image' => '/images/projets/echorun.webp',
+                        'image_alt' => "Preview of EchoRun, a running app with voice messages",
+                        'title' => 'EchoRun',
+                        'meta' => 'App · Running · Audio',
                         'year' => '2026',
-                        'url' => 'https://jats-carnet.netlify.app',
+                        'url' => 'https://echo-run.app',
                     ],
-                    [
-                        'image' => '/images/projets/chez-marcel.webp',
-                        'image_alt' => 'Preview of Chez Marcel, a restaurant and ice cream parlour in Palavas-les-Flots',
-                        'title' => 'Chez Marcel',
-                        'meta' => 'Restaurant · Ice cream · Booking',
-                        'year' => '',
-                        'url' => 'https://chezmarcel-palavas.fr',
-                    ],
-                    [
-                        'image' => '/images/projets/nogui.webp',
-                        'image_alt' => "Preview of studio nogui, a space and object designer",
-                        'title' => 'studio nogui',
-                        'meta' => 'Product design · Showcase · Catalogue',
-                        'year' => '2026',
-                        'url' => 'https://nogui.fr',
-                    ],
-                    [
+[
                         'image' => '/images/projets/moarasia.webp',
                         'image_alt' => 'Preview of the website of MOARASIÁ, DJ and producer duo',
                         'title' => 'MOARASIÁ',
@@ -460,15 +429,7 @@ class AppFixtures extends Fixture
                         'year' => '2026',
                         'url' => 'https://moarasia.pages.dev',
                     ],
-                    [
-                        'image' => '/images/projets/lucat1.webp',
-                        'image_alt' => 'Preview of the press kit of LUCAT1, DJ and producer',
-                        'title' => 'LUCAT1',
-                        'meta' => 'Press kit · DJ · Booking',
-                        'year' => '2026',
-                        'url' => 'https://lucat1.netlify.app',
-                    ],
-                    [
+[
                         'image' => '/images/projets/proutbox.webp',
                         'image_alt' => 'Preview of the Prout Box website, a party game',
                         'title' => 'Prout Box',
@@ -476,23 +437,7 @@ class AppFixtures extends Fixture
                         'year' => '2026',
                         'url' => 'https://proutbox.com',
                     ],
-                    [
-                        'image' => '/images/projets/jats-power.webp',
-                        'image_alt' => 'Preview of the digital business card of JATS',
-                        'title' => 'JATS — Card',
-                        'meta' => 'One page · Digital card · Press',
-                        'year' => '2026',
-                        'url' => 'https://power.jatsmusic.workers.dev',
-                    ],
-                    [
-                        'image' => '/images/projets/noma.webp',
-                        'image_alt' => 'Preview of the website of Noma, DJ and producer',
-                        'title' => 'Noma',
-                        'meta' => 'DJ · Artist portfolio · Booking',
-                        'year' => '2026',
-                        'url' => 'https://dj-noma.netlify.app',
-                    ],
-                    [
+[
                         'image' => '/images/projets/ludorules.webp',
                         'image_alt' => 'Preview of Ludorules, a catalogue of card and dice games',
                         'title' => 'Ludorules',
@@ -500,7 +445,15 @@ class AppFixtures extends Fixture
                         'year' => '',
                         'url' => 'https://ludorules.com',
                     ],
-                    [
+[
+                        'image' => '/images/projets/noma.webp',
+                        'image_alt' => 'Preview of the website of Noma, DJ and producer',
+                        'title' => 'Noma',
+                        'meta' => 'DJ · Artist portfolio · Booking',
+                        'year' => '2026',
+                        'url' => 'https://dj-noma.netlify.app',
+                    ],
+[
                         'image' => '/images/projets/amui-event.webp',
                         'image_alt' => 'Preview of the amuï event website',
                         'title' => 'amuï event',
@@ -508,7 +461,23 @@ class AppFixtures extends Fixture
                         'year' => '',
                         'url' => 'https://xn--amu-1ma.com',
                     ],
-                    [
+[
+                        'image' => '/images/projets/jats-carnet.webp',
+                        'image_alt' => 'Preview of the website of JATS, electronic music producer',
+                        'title' => 'JATS — Press kit',
+                        'meta' => 'Artist site · Press · Booking',
+                        'year' => '2026',
+                        'url' => 'https://jats-carnet.netlify.app',
+                    ],
+[
+                        'image' => '/images/projets/jats-power.webp',
+                        'image_alt' => 'Preview of the digital business card of JATS',
+                        'title' => 'JATS — Card',
+                        'meta' => 'One page · Digital card · Press',
+                        'year' => '2026',
+                        'url' => 'https://power.jatsmusic.workers.dev',
+                    ],
+[
                         'image' => '/images/projets/bois-jeanmich.webp',
                         'image_alt' => 'Preview of JEANMICH, timber and wood products',
                         'title' => 'JEANMICH',
@@ -516,15 +485,39 @@ class AppFixtures extends Fixture
                         'year' => '',
                         'url' => '',
                     ],
-                    [
-                        'image' => '/images/projets/bdl.webp',
-                        'image_alt' => 'Preview of BDL, locally brewed craft beers',
-                        'title' => 'BDL',
-                        'meta' => 'Craft beer · Showcase · 3D can',
+[
+                        'image' => '/images/projets/chez-marcel.webp',
+                        'image_alt' => 'Preview of Chez Marcel, a restaurant and ice cream parlour in Palavas-les-Flots',
+                        'title' => 'Chez Marcel',
+                        'meta' => 'Restaurant · Ice cream · Booking',
                         'year' => '',
-                        'url' => '',
+                        'url' => 'https://chezmarcel-palavas.fr',
                     ],
-                    [
+[
+                        'image' => '/images/projets/restostock.webp',
+                        'image_alt' => 'Preview of RestoStock, a food cost and stock tracking web app',
+                        'title' => 'RestoStock',
+                        'meta' => 'Web app · Restaurants · Costs & stock',
+                        'year' => '2026',
+                        'url' => 'https://restostock.fr',
+                    ],
+[
+                        'image' => '/images/projets/nogui.webp',
+                        'image_alt' => "Preview of studio nogui, a space and object designer",
+                        'title' => 'studio nogui',
+                        'meta' => 'Product design · Showcase · Catalogue',
+                        'year' => '2026',
+                        'url' => 'https://nogui.fr',
+                    ],
+[
+                        'image' => '/images/projets/lucat1.webp',
+                        'image_alt' => 'Preview of the press kit of LUCAT1, DJ and producer',
+                        'title' => 'LUCAT1',
+                        'meta' => 'Press kit · DJ · Booking',
+                        'year' => '2026',
+                        'url' => 'https://lucat1.netlify.app',
+                    ],
+[
                         'image' => '/images/projets/electricien.webp',
                         'image_alt' => 'Preview of BH Électricité, an electrician in La Grande-Motte',
                         'title' => 'BH Électricité',
@@ -532,7 +525,7 @@ class AppFixtures extends Fixture
                         'year' => '',
                         'url' => '',
                     ],
-                    [
+[
                         'image' => '/images/projets/cote-carnon.webp',
                         'image_alt' => 'Preview of Côté Carnon, a holiday rental concierge service',
                         'title' => 'Côté Carnon',
@@ -540,6 +533,15 @@ class AppFixtures extends Fixture
                         'year' => '2026',
                         'url' => '',
                     ],
+                    // Voir la version française : BDL est retiré de la grille.
+                    // [
+                    //     'image' => '/images/projets/bdl.webp',
+                    //     'image_alt' => 'Preview of BDL, locally brewed craft beers',
+                    //     'title' => 'BDL',
+                    //     'meta' => 'Craft beer · Showcase · 3D can',
+                    //     'year' => '',
+                    //     'url' => '',
+                    // ],
                     // Voir la version française : Nuans est retiré de la grille.
                     // [
                     //     'image' => 'https://nuans-salon.com/wp-content/uploads/2018/12/Nuans-marchedulez-ambiance1-min.png',

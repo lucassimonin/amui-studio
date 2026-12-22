@@ -34,7 +34,7 @@ class FrontSmokeTest extends DatabaseWebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('#projets', '[ 01 ]');
         $cartes = $crawler->filter('#projets h3')->count();
-        $this->assertSame(18, $cartes);
+        $this->assertSame(17, $cartes);
         $this->assertSelectorExists('#projets a[href="https://dj-noma.netlify.app"][target="_blank"]');
         // Les projets sans vrai lien (« # ») ne sont pas cliquables
         $this->assertCount(0, $crawler->filter('#projets a[href="#"]'));
@@ -46,6 +46,22 @@ class FrontSmokeTest extends DatabaseWebTestCase
             preg_replace('/\s+/', ' ', $crawler->filter('#top')->text()),
             'le compteur « projets livrés » doit annoncer le nombre de cartes'
         );
+    }
+
+    public function testProjectGridOpensOnTheCuratedOrder(): void
+    {
+        // L'ordre de la grille est une décision éditoriale, pas un hasard :
+        // les projets mis en avant pour la com ouvrent la section.
+        $crawler = $this->client->request('GET', '/');
+        $this->assertResponseIsSuccessful();
+
+        $titres = $crawler->filter('#projets h3')->each(fn ($n) => trim($n->text()));
+        $this->assertSame(
+            ['Bivouak Café', 'Oplaa', 'EchoRun', 'MOARASIÁ', 'Prout Box'],
+            \array_slice($titres, 0, 5)
+        );
+        $this->assertNotContains('BDL', $titres, 'BDL est retiré de la grille');
+        $this->assertNotContains('Nuans', $titres, 'Nuans est retiré de la grille');
     }
 
     public function testOffersSectionListsPackagesAndOptions(): void
