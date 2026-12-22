@@ -34,7 +34,7 @@ class FrontSmokeTest extends DatabaseWebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('#projets', '[ 01 ]');
         $cartes = $crawler->filter('#projets h3')->count();
-        $this->assertSame(17, $cartes);
+        $this->assertSame(18, $cartes);
         $this->assertSelectorExists('#projets a[href="https://dj-noma.netlify.app"][target="_blank"]');
         // Les projets sans vrai lien (« # ») ne sont pas cliquables
         $this->assertCount(0, $crawler->filter('#projets a[href="#"]'));
@@ -57,8 +57,8 @@ class FrontSmokeTest extends DatabaseWebTestCase
 
         $titres = $crawler->filter('#projets h3')->each(fn ($n) => trim($n->text()));
         $this->assertSame(
-            ['Bivouak Café', 'Oplaa', 'EchoRun', 'MOARASIÁ', 'Prout Box'],
-            \array_slice($titres, 0, 5)
+            ['Bivouak Café', 'Oplaa', 'EchoRun', 'MOARASIÁ', 'Prout Box', 'MemeWar'],
+            \array_slice($titres, 0, 6)
         );
         $this->assertNotContains('BDL', $titres, 'BDL est retiré de la grille');
         $this->assertNotContains('Nuans', $titres, 'Nuans est retiré de la grille');

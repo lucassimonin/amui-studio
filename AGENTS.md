@@ -93,7 +93,7 @@ amuï.com comme adresse du studio est donc périmée — y compris dans les kits
 lu par les lecteurs d'écran reste intact. On le retrouve dans le header, le hero, le footer en filigrane,
 l'admin, l'icône du site (le « ä ») et le bandeau de partage.
 
-Homepage (FR + EN) : `hero_trema` (logotype géant), `project_grid` (**17 projets**, 14 avec un lien), `offer_list`
+Homepage (FR + EN) : `hero_trema` (logotype géant), `project_grid` (**18 projets**, 15 avec un lien), `offer_list`
 (les formules), `split_intro` (L'Agence), `contact_simple` (email géant, formulaire numéroté).
 Sections numérotées 01 Projets · 02 Formules · 03 L'Agence · 04 Contact, en-tête commun
 `front/_section_head.html.twig`.
@@ -126,6 +126,6 @@ Le reste (entités, contrôleurs, admin, services, config, déploiement) provien
   Le lien LinkedIn pointe désormais sur la Page `linkedin.com/company/amuï`.
 - Projets sans lien faute de mise en ligne : JEANMICH, BH Électricité, Côté Carnon.
 - Retirés de la grille, gardés commentés dans les fixtures : Nuans (site pas de nous), BDL
-  (le 22/12/2026, en attendant la mise en ligne). MemeWar reste à ajouter, en 6e position.
-- L'ordre de la grille est éditorial (Bivouak, Oplaa, EchoRun, MOARASIÁ, Prout Box…) et
+  (le 22/12/2026, en attendant la mise en ligne).
+- L'ordre de la grille est éditorial (Bivouak, Oplaa, EchoRun, MOARASIÁ, Prout Box, MemeWar…) et
   verrouillé par un test : voir `testProjectGridOpensOnTheCuratedOrder`.
